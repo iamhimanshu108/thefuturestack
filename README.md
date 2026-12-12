@@ -16,9 +16,9 @@ npm run build      # production build
 
 | What | File |
 | --- | --- |
-| Projects (cards + each project page: status, demo/live/video links, features, pricing, requirements) | `data/projects.ts` |
+| Projects (cards + each project page: status, demo/live/video links, before/after changes, features, pricing, requirements) | `data/projects.ts` |
 | Project illustrations | `data/art.ts` |
-| Solutions, before/after cards, 3 steps, business types | `data/solutions.ts` |
+| Solutions, 3 steps, business types | `data/solutions.ts` |
 | Testimonials (currently sample quotes) | `data/testimonials.ts` |
 | WhatsApp number, email, site URL | `lib/site.ts` |
 | Hero slides (photos + headlines) | `components/Hero.tsx` |

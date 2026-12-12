@@ -30,19 +30,6 @@ export const solutions: Solution[] = [
   { title: "Business Website", summary: "A website that brings enquiries.", features: ["English and Assamese", "WhatsApp and lead form", "Google listing setup"], color: "#e8407a", group: "sales", icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>' },
 ];
 
-/** Before / after cards in "What changes after the upgrade" */
-export const changes: { tag: string; before: string; after: string; color: string }[] = [
-  { tag: "Attendance", before: "Paper register, late marks and arguments every month", after: "Phone check-in with location, report in one tap", color: "#ff6a3d" },
-  { tag: "HR and Payroll", before: "Salary totalled by hand, slips made one by one", after: "Salary slips ready in minutes, sent on WhatsApp", color: "#d6202f" },
-  { tag: "CRM and Leads", before: "Enquiries lost in WhatsApp groups and notebooks", after: "Every lead on one list with a follow-up date", color: "#1e88c9" },
-  { tag: "Task Management", before: "Chasing staff on calls to know if work is done", after: "Every task tracked, reminders go out on their own", color: "#3f51b5" },
-  { tag: "ERP", before: "Stock, purchase and sales in separate registers", after: "One system the owner checks on the phone", color: "#155c3a" },
-  { tag: "Billing and GST", before: "Calling customers one by one for payment", after: "Polite reminders go out on their own", color: "#ffb020" },
-  { tag: "Tally", before: "Reports stuck on the office computer", after: "Sales, dues and stock on your phone at 8 AM", color: "#2fa35a" },
-  { tag: "Automation and AI", before: "Too many Excel files, nobody knows which is right", after: "One sheet that updates itself", color: "#155c3a" },
-  { tag: "AI assistant", before: "Digging through files to answer a simple question", after: 'Ask "How much is pending this month?" and get the answer', color: "#e8407a" },
-];
-
 export const steps = [
   { title: "Free business check", text: "We find where your team loses time.", color: "#ff6a3d" },
   { title: "Set up in about two weeks", text: "We connect your data, Tally and WhatsApp.", color: "#1e88c9" },

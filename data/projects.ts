@@ -7,6 +7,7 @@
    demo / live / video : full link (https://...), or "" for "Coming soon"
    pricing : plans; price "" shows "Price on request"
    needs   : what the client has to give us
+   changes : before / after cards shown on the project page
    ================================================================ */
 
 export type Project = {
@@ -25,6 +26,8 @@ export type Project = {
   pricing: { name: string; price: string; details: string }[];
   needs: string[];
   time: string;
+  /** "What changes after the upgrade" cards on the project page */
+  changes: { before: string; after: string }[];
 };
 
 export const projects: Project[] = [
@@ -57,6 +60,11 @@ export const projects: Project[] = [
       "Access to your Google Sheets or AppSheet app",
     ],
     time: "1 to 2 weeks",
+    changes: [
+      { before: "Messages from WhatsApp, email and forms checked one by one", after: "Each message reaches the right sheet, app or person on its own" },
+      { before: "Too many Excel files, nobody knows which is right", after: "One sheet that updates itself" },
+      { before: "Digging through files to answer a simple question", after: 'Ask "How much is pending this month?" and get the answer' },
+    ],
   },
   {
     slug: "tax-practice-manager",
@@ -87,6 +95,11 @@ export const projects: Project[] = [
       "Your fee list and reminder wording",
     ],
     time: "2 to 3 weeks",
+    changes: [
+      { before: "GSTR and ITR deadlines tracked in a diary", after: "Every client's due date on one calendar" },
+      { before: "Calling clients one by one for documents", after: "Reminders go out on WhatsApp and email on their own" },
+      { before: "Nobody knows which fees are still pending", after: "Pending fee list in one tap" },
+    ],
   },
   {
     slug: "sales-crm",
@@ -117,6 +130,11 @@ export const projects: Project[] = [
       "How you want leads assigned",
     ],
     time: "2 weeks",
+    changes: [
+      { before: "Enquiries lost in WhatsApp groups and notebooks", after: "Every lead on one list with a follow-up date" },
+      { before: "Chasing salespeople on calls to know what happened", after: "Every follow-up tracked, reminders go out on their own" },
+      { before: "No idea which source brings sales", after: "Owner report shows leads, conversions and sources" },
+    ],
   },
   {
     slug: "tally-dashboard",
@@ -146,6 +164,11 @@ export const projects: Project[] = [
       "Which reports you check most often",
     ],
     time: "1 to 2 weeks",
+    changes: [
+      { before: "Reports stuck on the office computer", after: "Sales, dues and stock on your phone at 8 AM" },
+      { before: "Stock, purchase and sales in separate registers", after: "One dashboard the owner checks on the phone" },
+      { before: "Calling customers one by one for payment", after: "Polite payment reminders go out on their own" },
+    ],
   },
   {
     slug: "google-sheets-automation",
@@ -171,6 +194,11 @@ export const projects: Project[] = [
     ],
     needs: ["Your current Google Sheet or Excel file", "Your invoice format", "Who should get the summary"],
     time: "About 1 week",
+    changes: [
+      { before: "Orders copied into the sheet by hand every evening", after: "The order form fills the sheet by itself" },
+      { before: "Invoices typed one by one", after: "Invoice PDF from one row with a click" },
+      { before: "Asking staff for today's numbers", after: "A summary email reaches you every day" },
+    ],
   },
   {
     slug: "business-website",
@@ -201,6 +229,11 @@ export const projects: Project[] = [
       "Domain name, or we help you buy one",
     ],
     time: "1 to 2 weeks",
+    changes: [
+      { before: "Customers can't find you on Google", after: "Your business shows on Google Maps with a call button" },
+      { before: "Enquiries only when people walk in", after: "Enquiries reach your WhatsApp from the website" },
+      { before: "No website, or one only in English", after: "A fast site in English and Assamese" },
+    ],
   },
 ];
 

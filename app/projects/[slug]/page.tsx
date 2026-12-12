@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { getProject, projects } from "@/data/projects";
 import { projectArt } from "@/data/art";
 import { wa } from "@/lib/site";
+import { ChangeCards } from "@/components/ChangeCards";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,6 +61,13 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       <div className="mx-auto grid max-w-[1100px] gap-[22px] px-[max(5vw,16px)] pt-[clamp(28px,5vw,56px)] pb-[70px]">
+        {p.changes.length > 0 && (
+          <section className={box}>
+            <h2 className={h2}>What changes after the upgrade</h2>
+            <ChangeCards changes={p.changes} color={p.color} />
+          </section>
+        )}
+
         <section className={box}>
           <h2 className={h2}>Features</h2>
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3">
