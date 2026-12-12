@@ -25,14 +25,14 @@ npm run build      # production build
 | Colours and fonts | `app/globals.css` (`@theme`) |
 | Photos, logo, favicons | `public/img`, `public/logo` |
 
-Adding a project to `data/projects.ts` creates its page at `/projects/<slug>/` automatically.
+Adding a project to `data/projects.ts` creates its page at `/projects/<slug>` automatically.
 
 ## Structure
 
 ```
 app/
   layout.tsx              nav, footer, WhatsApp button, SEO
-  page.tsx                home: hero, solutions, projects, testimonials, contact
+  home/ solutions/ projects/ testimonials/ contact/   one page each (/ redirects to /home)
   projects/[slug]/page.tsx one static page per project
 components/               one file per section
 data/                     all the content

@@ -13,10 +13,10 @@ export function Contact() {
   const [done, setDone] = useState<{ text: string; link?: string } | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
+  // /contact?need=CRM pre-selects a solution
   useEffect(() => {
-    const on = (e: Event) => setNeed((e as CustomEvent<string>).detail);
-    addEventListener("tfs:need", on);
-    return () => removeEventListener("tfs:need", on);
+    const n = new URLSearchParams(location.search).get("need");
+    if (n) setNeed(n);
   }, []);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {

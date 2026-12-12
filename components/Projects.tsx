@@ -47,7 +47,7 @@ export function Projects() {
               transition={{ type: "spring", stiffness: 300, damping: 18, delay: i * 0.04 }}
             >
               <Link
-                href={`/projects/${p.slug}/`}
+                href={`/projects/${p.slug}`}
                 onPointerMove={tilt}
                 onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
                 className="group card flex h-full flex-col overflow-hidden rounded-[26px] shadow-none transition-[transform,box-shadow] duration-300 hover:shadow-[0_30px_50px_-28px_rgb(0_0_0/0.5)]"

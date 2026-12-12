@@ -1,6 +1,6 @@
 /* ================================================================
    PROJECTS: edit this list to update the project cards and pages.
-   Each project gets its own page at /projects/<slug>/
+   Each project gets its own page at /projects/<slug>
 
    kind    : "real" (live project) | "sample" (client concept)
    status  : "Demo" | "Testing" | "Live"
@@ -32,7 +32,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "automation-router",
+    slug: "automationrouter",
     kind: "real",
     color: "#e8407a",
     title: "Multi-Channel Automation Router",
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "tax-practice-manager",
+    slug: "taxmanager",
     kind: "sample",
     color: "#155c3a",
     title: "Tax practice manager",
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "sales-crm",
+    slug: "salescrm",
     kind: "sample",
     color: "#ff6a3d",
     title: "Sales CRM",
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "tally-dashboard",
+    slug: "tallydashboard",
     kind: "sample",
     color: "#ffb020",
     title: "Tally to web dashboard",
@@ -171,7 +171,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "google-sheets-automation",
+    slug: "sheetsautomation",
     kind: "sample",
     color: "#2fa35a",
     title: "Self-running Google Sheets",
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "business-website",
+    slug: "businesswebsite",
     kind: "sample",
     color: "#e8407a",
     title: "Bilingual business website",
@@ -233,6 +233,66 @@ export const projects: Project[] = [
       { before: "Customers can't find you on Google", after: "Your business shows on Google Maps with a call button" },
       { before: "Enquiries only when people walk in", after: "Enquiries reach your WhatsApp from the website" },
       { before: "No website, or one only in English", after: "A fast site in English and Assamese" },
+    ],
+  },
+  {
+    slug: "attendance",
+    kind: "sample",
+    color: "#ff6a3d",
+    title: "Staff attendance app",
+    description: "Staff check in from their phone with location and selfie; the owner gets the monthly report in one tap.",
+    tags: ["GPS check-in", "Shifts", "Reports"],
+    status: "Demo",
+    demo: "",
+    live: "",
+    video: "",
+    features: [
+      "Check-in from the phone with GPS and selfie",
+      "Shift timings, late marks and half days",
+      "Leave and holiday calendar",
+      "Live view of who is in today",
+      "Monthly attendance report in one tap",
+    ],
+    pricing: [
+      { name: "Small team", price: "", details: "Up to 15 staff" },
+      { name: "Business", price: "", details: "More staff and branches" },
+    ],
+    needs: ["Staff list with phone numbers", "Shift timings and late-mark rules", "Office or site locations"],
+    time: "About 1 week",
+    changes: [
+      { before: "Paper register, late marks and arguments every month", after: "Phone check-in with location, report in one tap" },
+      { before: "No way to know who reached the site on time", after: "Live view of who is in, with time and location" },
+      { before: "Counting days by hand for the monthly report", after: "Monthly report ready in one tap" },
+    ],
+  },
+  {
+    slug: "hrpayroll",
+    kind: "sample",
+    color: "#d6202f",
+    title: "HR and payroll",
+    description: "Leave, salary, PF and ESI in one place, with salary slips sent to staff on WhatsApp.",
+    tags: ["Payroll", "PF and ESI", "WhatsApp slips"],
+    status: "Demo",
+    demo: "",
+    live: "",
+    video: "",
+    features: [
+      "Staff records and documents in one place",
+      "Leave requests and approvals on the phone",
+      "Salary with PF, ESI and deductions calculated",
+      "Salary slips sent on WhatsApp",
+      "Works with the attendance app",
+    ],
+    pricing: [
+      { name: "Small team", price: "", details: "Up to 25 staff" },
+      { name: "Business", price: "", details: "More staff, branches and custom rules" },
+    ],
+    needs: ["Staff list with salary details", "Leave rules and holidays", "PF and ESI details, if any"],
+    time: "1 to 2 weeks",
+    changes: [
+      { before: "Salary totalled by hand, slips made one by one", after: "Salary slips ready in minutes, sent on WhatsApp" },
+      { before: "Leave asked on calls and forgotten", after: "Leave requests and approvals on the phone" },
+      { before: "Staff files spread across drawers and folders", after: "Every staff record in one place" },
     ],
   },
 ];

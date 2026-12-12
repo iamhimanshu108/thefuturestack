@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, useState } from "react";
 import { groups, solutions, steps } from "@/data/solutions";
@@ -12,9 +13,6 @@ const Check = () => (
     <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-
-/** Ask the contact form to pre-select a solution. */
-export const askAbout = (need: string) => dispatchEvent(new CustomEvent("tfs:need", { detail: need }));
 
 export function Solutions() {
   const still = useReducedMotion();
@@ -78,9 +76,9 @@ export function Solutions() {
                       </li>
                     ))}
                   </ul>
-                  <a href="#contact" onClick={() => askAbout(s.title)} className="relative mt-auto self-start pt-2 text-[15px] font-bold text-(--c) brightness-[.85]">
+                  <Link href={`/contact?need=${encodeURIComponent(s.title)}`} className="relative mt-auto self-start pt-2 text-[15px] font-bold text-(--c) brightness-[.85]">
                     Ask about this <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-[5px]">→</span>
-                  </a>
+                  </Link>
                 </motion.article>
               );
             })}

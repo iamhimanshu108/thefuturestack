@@ -5,7 +5,7 @@ export const site = {
   whatsapp: "916209242248",
   whatsappDisplay: "+91 62092 42248",
   email: "thefuturestacks@gmail.com",
-  // Vercel sets VERCEL_PROJECT_PRODUCTION_URL automatically. Replace with your own domain later.
+  // Switch to "https://thefuturestack.in" once the domain is connected.
   url: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000",

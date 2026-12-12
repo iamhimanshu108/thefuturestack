@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main style={{ "--c": p.color } as CSSProperties} className="bg-mist">
       <div className="flex items-center justify-between gap-3 bg-deep px-[max(5vw,16px)] pb-3 text-white">
-        <Link href="/#projects" className="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/[0.08] px-4 text-[15px] font-semibold">← Back to projects</Link>
+        <Link href="/projects" className="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/[0.08] px-4 text-[15px] font-semibold">← Back to projects</Link>
         <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-ink">
           <i className={`size-[9px] animate-blink rounded-full ${statusDot[p.status]}`} />{p.status}
         </span>
