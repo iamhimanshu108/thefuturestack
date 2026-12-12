@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Future Stack</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 78 78%22%3E%3Crect width=%2278%22 height=%2278%22 rx=%2218%22 fill=%22%230f2a20%22/%3E%3Cg transform=%22translate(14 14) scale(.78125)%22%3E%3Cpath d=%22M32 4 56 22V34L32 16 8 34V22Z%22 fill=%22%232fa35a%22/%3E%3Cpath d=%22M32 21 56 39V47L32 29 8 47V39Z%22 fill=%22%23ffb020%22/%3E%3Cpath d=%22M32 34 56 52V60L32 42 8 60V52Z%22 fill=%22%23ff6a3d%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="A professional website for The Future Stack, a Guwahati studio that upgrades businesses with AI, automation and technology. A photo slideshow with changing headlines opens the page, followed by ten business solutions (attendance, HR and payroll, CRM, lead management, task management, ERP, Tally integration, billing and GST, automation and AI, websites), before-and-after changes, three steps, projects, sample testimonials, a WhatsApp contact form and a full footer. White and soft green sections with a deep green hero and colourful accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f2a22);--ink:light-dark(#13261d,#f2f8f3);--soft:light-dark(#4e6157,#b5cbbd);--card:light-dark(#f4f9f5,#163a2e);--line:light-dark(#dfeae2,#245241);
+--leaf:#2fa35a;--tea:#155c3a;--gold:#ffb020;--coral:#ff6a3d;--red:#d6202f;--river:#1e88c9;--pink:#e8407a;--sky:#bfe6ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,54px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--soft);max-width:60ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.b1{background:var(--coral);color:#fff;box-shadow:0 10px 24px -10px var(--coral)}
+.b2{background:#fff;color:var(--tea);box-shadow:inset 0 0 0 2px var(--tea)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* gamosa strip */
+.gamosa{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22'%3E%3Crect width='48' height='22' fill='%23fff'/%3E%3Crect y='2' width='48' height='3' fill='%23d6202f'/%3E%3Crect y='17' width='48' height='3' fill='%23d6202f'/%3E%3Cpath d='M24 6l5 5-5 5-5-5z' fill='%23d6202f'/%3E%3Cpath d='M5 11l3-3 3 3-3 3zM37 11l3-3 3 3-3 3z' fill='%23d6202f'/%3E%3C/svg%3E") repeat-x;background-size:48px 22px;animation:weave 30s linear infinite}
+@keyframes weave{to{background-position:480px 0}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:0 max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.logo svg{flex:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s}
+nav ul a:hover{background:color-mix(in srgb,var(--leaf) 18%,transparent)}
+nav ul a.on{background:var(--tea);color:#fff}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+#menu{display:none;margin-left:8px;width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;place-items:center;padding:0}
+#menu span,#menu span::before,#menu span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+#menu span::before,#menu span::after{content:"";position:absolute;left:0}
+#menu span::before{top:-7px}#menu span::after{top:7px}
+#menu[aria-expanded=true] span{background:transparent}
+#menu[aria-expanded=true] span::before{transform:translateY(7px) rotate(45deg)}
+#menu[aria-expanded=true] span::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+ #menu{display:grid;margin-left:auto}nav .btn{display:none}
+ nav ul{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:6px;margin:0;padding:12px max(5vw,16px) 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.35);display:none}
+ nav ul.open{display:flex;animation:drop .25s ease-out}
+ nav ul a{padding:14px 16px;font-size:17px;border-radius:14px;background:var(--card)}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+#prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:40;background:linear-gradient(90deg,var(--leaf),var(--gold),var(--coral),var(--pink),var(--river));transform-origin:left;transform:scaleX(0)}
+
+/* HOME */
+.home{position:relative;overflow:hidden;padding:0;background:linear-gradient(#ffd9a8 0%,#ffc2a0 22%,#bfe6ff 62%);color:#13261d}
+.scene{position:absolute;inset:0;z-index:0}
+.scene{overflow:hidden}
+
+.hin h1{min-height:1.9em}
+.sub{min-height:3.2em}
+.where,.sub{transition:opacity .45s .05s,transform .45s .05s}
+.swap .where,.swap .sub{opacity:0;transform:translateY(10px)}
+.hin h1 span{animation:none!important}
+.hin h1{transition:opacity .45s,transform .45s}
+.swap h1{opacity:0;transform:translateY(8px)}
+@media(max-width:600px){.hin h1{min-height:2.85em}.sub{min-height:4.8em}}
+
+.flow path{stroke-dasharray:10 14;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-48}}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+@keyframes kb{from{transform:scale(1.06)}}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 68%)}
+@media(max-width:900px){.veil{background:linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.6) 45%,rgba(255,255,255,.15) 75%)}}
+.sdots{position:absolute;z-index:3;left:max(5vw,16px);bottom:clamp(170px,20vw,250px);display:flex;gap:8px;align-items:center}
+.sdots button{width:12px;height:12px;border-radius:999px;border:0;background:rgba(19,38,29,.3);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.sdots button[aria-pressed=true]{width:34px;background:var(--coral)}
+.sdots span{font-size:13px;font-weight:600;color:#13261d;margin-left:6px;background:rgba(255,255,255,.75);padding:3px 10px;border-radius:999px}
+@media(max-width:900px){.sdots{bottom:auto;top:12px;left:auto;right:max(5vw,16px)}}
+
+.lay{transition:transform .2s linear;will-change:transform}
+.sun{transform-origin:center;animation:sunup 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sunup{from{transform:translateY(160px)}}
+.cloud{animation:cl 60s linear infinite}.cloud.c2{animation-duration:85s;animation-delay:-30s}
+@keyframes cl{from{transform:translateX(-300px)}to{transform:translateX(1700px)}}
+.rows path{animation:sway 5s ease-in-out infinite alternate}
+.rows path:nth-child(even){animation-delay:-2.5s}
+@keyframes sway{to{transform:translateX(-10px)}}
+.boat{animation:sail 26s linear infinite}
+@keyframes sail{from{transform:translateX(-120px)}to{transform:translateX(1560px)}}
+.leaf{position:absolute;top:-40px;width:22px;height:22px;z-index:1;animation:fall var(--t) linear infinite;animation-delay:var(--d);pointer-events:none}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,50vh) rotate(180deg)}100%{transform:translate(-20px,105vh) rotate(360deg)}}
+.hin{position:relative;z-index:2;min-height:calc(100svh - 66px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(170px,22vw,280px);max-width:1340px;margin:0 auto}
+.hin>div{max-width:760px}
+.hin h1{font-size:clamp(46px,7.6vw,96px);font-weight:800;letter-spacing:-.02em;line-height:.95}
+.hin h1 span{display:inline-block;animation:pop .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*90ms + .3s)}
+@keyframes pop{from{transform:translateY(40px) scale(.8);opacity:0}}
+.hin h1 .c1{color:var(--tea)}.hin h1 .c2{color:var(--coral)}.hin h1 .c3{color:var(--pink)}
+.hin .sub{font-size:18px;max-width:46ch;margin-top:20px;color:#2a3f34;font-weight:500}
+.where{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--tea);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:14px;margin-bottom:20px;box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+.where i{width:22px;height:22px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.where i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.word{display:inline-block;color:#fff;background:var(--tea);padding:0 12px;border-radius:12px;transition:background .3s}
+/* what we do */
+.dos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:34px}
+.do{background:#fff;color:#13261d;border-radius:20px;padding:16px;display:grid;gap:6px;box-shadow:0 14px 30px -18px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:in .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.08s + .6s);border-top:6px solid var(--c)}
+.do:hover{transform:translateY(-6px) rotate(-1deg)}
+@keyframes in{from{opacity:0;translate:0 30px}}
+.do .ic{width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center}
+.do .ic svg{width:22px;height:22px}
+.do b{font:700 18px "Plus Jakarta Sans",sans-serif;line-height:1.1}
+.do small{font-size:13px;color:#4e6157}
+@media(max-width:900px){.hin{grid-template-columns:minmax(0,1fr)}}
+
+
+.ticker{background:var(--tea);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font:800 clamp(20px,2.6vw,28px) "Plus Jakarta Sans",sans-serif}
+.ticker div{display:inline-flex;gap:30px;padding-right:30px;animation:tk 30s linear infinite}
+.ticker span:nth-child(5n+1){color:var(--gold)}.ticker span:nth-child(5n+2){color:#8fe0a8}.ticker span:nth-child(5n+3){color:#ffb3c9}.ticker span:nth-child(5n+4){color:var(--sky)}
+.ticker span::after{content:"✿";margin-left:30px;color:#fff;opacity:.6}
+@keyframes tk{to{transform:translateX(-100%)}}
+
+/* PROJECTS */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:.2s}
+.tabs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px;margin-top:36px}
+.pc{border-radius:26px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.pc:hover{box-shadow:0 30px 50px -28px rgba(0,0,0,.5)}
+.pc.hide{display:none}
+.pic{aspect-ratio:16/11;background:var(--c);position:relative;display:grid;place-items:center;overflow:hidden}
+.pic::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18);right:-20%;top:-30%}
+.pic svg{width:76%;height:auto;position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .pic svg{transform:scale(1.07) rotate(-2deg)}
+.badge{position:absolute;left:14px;top:14px;z-index:1;background:#fff;color:#13261d;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--leaf)}
+.badge.s i{background:var(--gold)}
+.pb{padding:20px 22px 24px;display:grid;gap:8px}
+.pb p{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips em{font-style:normal;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.links{display:flex;gap:8px;margin-top:4px}
+.links a{font-weight:600;font-size:14px;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--tea);color:#fff;min-height:40px;display:inline-flex;align-items:center}
+.links a+a{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+
+/* TESTIMONIALS */
+.testi{background:var(--gold);color:#13261d;position:relative;overflow:hidden}
+.testi .lead{color:#4a3a10}
+.testi::before{content:"";position:absolute;width:520px;aspect-ratio:1;border-radius:50%;background:#ffc94d;right:-160px;top:-200px}
+.testi .wrap{position:relative}
+.thead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:0;background:#13261d;color:#fff;font-size:20px;cursor:pointer;transition:transform .2s}
+.arrows button:hover{transform:scale(1.08)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding:6px 2px 18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.q{flex:0 0 min(400px,84vw);scroll-snap-align:start;background:#fff;border-radius:26px;padding:26px;display:grid;gap:16px;align-content:space-between;box-shadow:0 18px 30px -20px rgba(0,0,0,.35);transform:rotate(var(--r));transition:transform .35s}
+.q:hover{transform:rotate(0) translateY(-6px)}
+.q blockquote{margin:0;font:600 20px/1.35 "Plus Jakarta Sans",sans-serif}
+.q blockquote::before{content:"“";display:block;font-size:60px;line-height:.6;color:var(--c);margin-bottom:6px}
+.q .by{display:flex;gap:12px;align-items:center}
+.q .av{width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font:800 18px "Plus Jakarta Sans",sans-serif}
+.q .by small{display:block;color:#4e6157;font-size:13px}
+.q .stars{color:var(--coral);letter-spacing:2px}
+.tnote{display:inline-block;margin-top:6px;background:#13261d;color:#fff;font-size:13px;padding:6px 12px;border-radius:999px}
+
+/* CONTACT */
+.contact{background:var(--tea);color:#fff;position:relative;overflow:hidden}
+.contact .lead{color:#cfe8d7}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;position:relative}
+.cinfo{display:grid;gap:14px;margin-top:28px}
+.ci{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;text-decoration:none;transition:background .2s}
+a.ci:hover{background:rgba(255,255,255,.16)}
+.ci i{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font:800 16px "Plus Jakarta Sans",sans-serif;font-style:normal;color:#13261d}
+.ci small{display:block;color:#b5d8c1;font-size:13px}
+.ci span{overflow-wrap:anywhere;font-weight:600}
+form{background:#fff;color:#13261d;border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+form h3{font-size:26px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#4e6157}
+input,select,textarea{font:16px Inter,sans-serif;color:#13261d;background:#f4f9f5;border:2px solid #dfeae2;border-radius:14px;padding:12px 14px;min-height:50px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:0}
+textarea{min-height:90px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:40px;background:#f4f9f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2313261d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid #dfeae2;background:#fff;color:#13261d;font:600 14px Inter,sans-serif;cursor:pointer;transition:.2s}
+.pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+#done{display:none;background:#d9f2e1;color:var(--tea);padding:14px 16px;border-radius:14px;font-size:15px;font-weight:500}
+#done.show{display:block;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0d2219;color:#b5cbbd;font-size:14px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* v3: kits, fixes, steps, whatsapp */
+.help{background:var(--bg)}
+.fixes{display:grid;gap:12px;margin-top:34px}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:12px;align-items:center}
+.fx div{border-radius:18px;padding:16px 18px;font-size:16px}
+.fx div:first-child{background:var(--card);color:var(--soft)}
+.fx div:last-child{background:color-mix(in srgb,var(--c) 16%,var(--bg));font-weight:600;border-left:6px solid var(--c)}
+.fx span{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.fx small{display:block;font-size:13px;font-weight:700;color:var(--c);margin-bottom:2px}
+@media(max-width:640px){.fx{grid-template-columns:minmax(0,1fr)}.fx span{transform:rotate(90deg);justify-self:center;width:38px;height:38px}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.st3{border-radius:24px;padding:24px;background:var(--c);color:#13261d;display:grid;gap:8px;align-content:start;position:relative;overflow:hidden}
+.st3 b{font:800 44px/1 "Plus Jakarta Sans",sans-serif;opacity:.35}
+.st3 p{font-size:15px;opacity:.85}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.do ul{margin:2px 0 0;padding-left:16px;font-size:13px;color:#4e6157}
+.wa{position:fixed;right:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 14px;border-radius:999px;background:#25d366;color:#0b3d1f;font:700 16px Inter,sans-serif;text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .2s}
+.wa:hover{transform:translateY(-3px)}
+.wa svg{width:28px;height:28px}
+.wa::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:waping 2.4s infinite}
+@keyframes waping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:520px){.wa span{display:none}.wa{padding:0 14px}}
+#done a{display:inline-flex;margin-top:10px;min-height:44px;align-items:center;padding:0 18px;border-radius:999px;background:#25d366;color:#0b3d1f;font-weight:700;text-decoration:none}
+
+
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.home{background:#13261d!important;color:#fff!important}
+.veil{background:linear-gradient(90deg,rgba(10,22,17,.86) 0%,rgba(10,22,17,.62) 42%,rgba(10,22,17,.12) 75%)!important}
+@media(max-width:900px){.veil{background:linear-gradient(180deg,rgba(10,22,17,.78) 0%,rgba(10,22,17,.6) 55%,rgba(10,22,17,.35) 100%)!important}}
+.hin h1{color:#fff}
+.hin h1 .c1{color:#ffc94d!important}.hin h1 .c2{color:#ff8a65!important}.hin h1 .c3{color:#ff8fb1!important}
+.hin .sub{color:#e9f1ec!important;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sdots button{background:rgba(255,255,255,.45)!important}.sdots button[aria-pressed=true]{background:var(--coral)!important}
+.sdots span{background:rgba(0,0,0,.35)!important;color:#fff!important}
+.home .b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+
+/* v4 consistent theme */
+:root{--deep:#0f2a20;--mist:#f3f7f5}
+body{background:#fff;color:#14221b}
+h2{font-weight:800;letter-spacing:-.025em}
+.lead{color:#4f5f57}
+.works{border-bottom:1px solid #e3ebe6;padding:18px max(5vw,16px)}
+.works .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center}
+.works span{font-size:14px;color:#6a7a72;font-weight:500}
+.works b{font-size:17px;font-weight:700;color:#2b3a33;opacity:.75}
+.help{background:var(--mist)!important}
+.do{border:1px solid #e3ebe6;box-shadow:0 10px 24px -18px rgba(15,42,32,.35)!important;border-top-width:4px!important;padding:22px!important;animation:none!important}
+.do b{font-size:19px!important}
+.do small{font-size:15px!important;line-height:1.5}
+.fx div:first-child{background:#fff!important;border:1px solid #e3ebe6}
+.fx div:last-child{background:#fff!important;box-shadow:0 8px 20px -16px rgba(15,42,32,.4)}
+.st3{background:#fff!important;border:1px solid #e3ebe6;color:#14221b!important}
+.st3 b{width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:20px!important;opacity:1!important}
+.st3 p{color:#4f5f57}
+.pc{background:#fff!important;border:1px solid #e3ebe6}
+.tabs button[aria-pressed=true]{background:var(--deep)!important;border-color:var(--deep)!important}
+.testi{background:var(--mist)!important;color:#14221b}
+.testi::before{display:none}
+.testi .lead{color:#4f5f57!important}
+.tnote{background:#fff!important;color:#4f5f57!important;border:1px solid #e3ebe6}
+.arrows button{background:var(--deep)!important}
+.q{transform:none!important;border:1px solid #e3ebe6;box-shadow:0 10px 24px -18px rgba(15,42,32,.35)!important}
+.q:hover{transform:translateY(-4px)!important}
+.contact{background:var(--deep)!important}
+.contact .lead{color:#c9dbd2!important}
+footer{background:#0a1d16!important;color:#a9bdb3;padding:48px max(5vw,16px) 22px!important}
+footer .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .fgrid div{display:grid;gap:8px;align-content:start}
+footer b{color:#fff;font-size:15px}
+footer .flogo{font-size:20px;font-weight:800}
+footer a{text-decoration:none;color:#a9bdb3;overflow-wrap:anywhere}
+footer a:hover{color:#fff}
+footer .fbase{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:18px;font-size:13px;display:block}
+@media(max-width:760px){footer .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .fgrid div:first-child{grid-column:1/-1}}
+
+/* v5 header + light lock */
+:root,:root[data-theme=dark]{color-scheme:light}
+nav{background:#0f2a20!important;border-bottom:1px solid rgba(255,255,255,.08)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff}
+nav .logo{color:#fff}
+nav ul a{color:#e6f0eb}
+nav ul a:hover{background:rgba(255,255,255,.1)!important;color:#fff}
+nav ul a.on{background:#2fa35a!important;color:#fff!important}
+nav .btn{background:#ff6a3d!important;color:#fff!important}
+#menu{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.25)!important;color:#fff!important}
+@media(max-width:900px){
+ nav ul{background:#0f2a20!important;border-bottom:3px solid #2fa35a!important;box-shadow:0 24px 40px -20px rgba(0,0,0,.6)!important}
+ nav ul a{background:rgba(255,255,255,.07)!important;color:#fff!important;font-weight:700}
+ nav ul a.on{background:#2fa35a!important;box-shadow:inset 4px 0 0 #ffb020}
+}
+
+/* v7 solutions */
+.soltabs{margin-top:28px}
+.sols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:22px}
+.sol{position:relative;overflow:hidden;background:#fff;color:#14221b;border:1px solid #e3ebe6;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px -18px rgba(15,42,32,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.sol::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--c);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.1s + .15s)}
+.sol::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--c);opacity:.07;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;pointer-events:none}
+.sol:hover{transform:translateY(-8px);box-shadow:0 26px 40px -24px rgba(15,42,32,.45);border-color:color-mix(in srgb,var(--c) 40%,#e3ebe6)}
+.sol:hover::after{transform:scale(1.6);opacity:.11}
+.sol .sh{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.sol .ic{width:50px;height:50px;border-radius:15px;background:var(--c);display:grid;place-items:center;box-shadow:0 10px 20px -10px var(--c);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sol .ic svg{width:26px;height:26px}
+.sol:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.sol .num{font:800 30px "Plus Jakarta Sans",sans-serif;color:var(--c);opacity:.18;letter-spacing:-.02em}
+.sol h3{margin:6px 0 0;font:800 21px/1.15 "Plus Jakarta Sans",sans-serif;position:relative}
+.sol p{margin:0;color:#4f5f57;font-size:15px;line-height:1.5;position:relative}
+.sol ul{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:8px;position:relative}
+.sol li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#2b3a33;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.1s + var(--j)*.08s + .3s)}
+.sol li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);margin-top:1px}
+.sol li i svg{width:12px;height:12px}
+.sol .ask{margin-top:auto;padding-top:8px;align-self:flex-start;font-weight:700;font-size:15px;color:var(--c);text-decoration:none;position:relative;filter:brightness(.85)}
+.sol .ask span{display:inline-block;transition:transform .3s}
+.sol:hover .ask span,.sol .ask:focus-visible span{transform:translateX(5px)}
+.sol.wait{transform:translateY(36px)}
+.sol.wait::before{transform:scaleX(0)}
+.sol.wait li{transform:translateX(-12px)}
+.sol.wait.in{transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.1s),box-shadow .45s,border-color .45s}
+.sol.wait.in:hover{transform:translateY(-8px);transition-delay:0s}
+.sol.in::before{transform:scaleX(1)}
+.sol.in li{transform:none}
+.sol.in .ic{animation:icpop .7s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.1s + .2s) both}
+.sol[hidden]{display:none}
+.sol.pop{animation:solpop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes icpop{0%{transform:scale(.6) rotate(-20deg)}100%{transform:none}}
+@keyframes solpop{0%{transform:translateY(14px) scale(.98)}100%{transform:none}}
+@media(max-width:600px){.sol{padding:20px}.sol:hover{transform:none}.soltabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.soltabs button{flex:none}}
+
+/* v8 project pages */
+.pc{cursor:pointer}
+.pc .more{margin-top:6px;font-weight:700;font-size:15px;color:#155c3a;text-decoration:none}
+.pc .more span{display:inline-block;transition:transform .3s}.pc:hover .more span{transform:translateX(5px)}
+html.pp-open{overflow:hidden}
+#ppage{position:fixed;inset:0;z-index:60;background:#f3f7f5;overflow-y:auto;color:#14221b;overscroll-behavior:contain}
+#ppage[hidden]{display:none}
+.pp-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);background:#0f2a20;color:#fff}
+.pp-back{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.pp-st{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;color:#14221b}
+.pp-st i{width:9px;height:9px;border-radius:50%;background:#ffb020;animation:blink 1.6s infinite}
+.pp-st.live i{background:#2fa35a}.pp-st.testing i{background:#1e88c9}
+@keyframes blink{50%{opacity:.3}}
+.pp-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 92%,#000),color-mix(in srgb,var(--c) 60%,#0f2a20));color:#fff;padding:clamp(32px,6vw,64px) max(5vw,16px)}
+.pp-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.pp-k{opacity:.85;font-weight:600}
+.pp-hero h1{font:800 clamp(30px,5vw,50px)/1.05 "Plus Jakarta Sans",sans-serif;margin:10px 0 12px;letter-spacing:-.02em}
+.pp-hero p{font-size:17px;opacity:.92;margin:0 0 22px;max-width:52ch}
+.pp-btns{display:flex;flex-wrap:wrap;gap:10px}
+.pbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#fff;color:#14221b;font-weight:700;text-decoration:none;font-size:15px}
+.pbtn.off{background:rgba(255,255,255,.14);color:#fff;border:1px dashed rgba(255,255,255,.5)}
+.pbtn small{font-size:12px;opacity:.8;font-weight:500;margin-left:4px}
+.pp-art{background:rgba(255,255,255,.12);border-radius:22px;padding:18px;display:grid;place-items:center}
+.pp-art svg{width:100%;height:auto;max-width:360px}
+.pp-body{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 70px;display:grid;gap:22px}
+.pp-body section{background:#fff;border:1px solid #e3ebe6;border-radius:22px;padding:clamp(20px,3vw,30px)}
+.pp-body h2{font:800 24px "Plus Jakarta Sans",sans-serif;margin:0 0 16px}
+.pp-feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.pp-feat li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#f3f7f5}
+.pp-feat i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
+.pp-price{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.pp-price div{border:2px solid #e3ebe6;border-radius:18px;padding:18px;display:grid;gap:6px}
+.pp-price div:hover{border-color:var(--c)}
+.pp-price b{font-size:17px}.pp-price strong{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--c);filter:brightness(.85)}
+.pp-price span,.pp-note,.pp-time{color:#4f5f57;font-size:14.5px}
+.pp-note{margin:14px 0 0}
+.pp-needs{margin:0;padding-left:22px;display:grid;gap:8px}
+.pp-cta{background:#0f2a20!important;color:#fff;border:0!important;text-align:center}
+.pp-cta p{color:#c9dbd2;margin:0 0 18px}
+@media(max-width:760px){.pp-in{grid-template-columns:minmax(0,1fr)}.pp-art{order:-1;max-width:320px}}
+
+/* v9 what changes */
+.fixes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:34px}
+.chg{position:relative;background:#fff;border:1px solid #e3ebe6;border-radius:22px;padding:20px;display:grid;gap:0;box-shadow:0 10px 24px -18px rgba(15,42,32,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s;overflow:hidden}
+.chg:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(15,42,32,.45);border-color:color-mix(in srgb,var(--c) 40%,#e3ebe6)}
+.chg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.chg-tag{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);filter:brightness(.85)}
+.chg-n{font:800 24px "Plus Jakarta Sans",sans-serif;color:var(--c);opacity:.2}
+.chg em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.chg em::before{content:"";width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;letter-spacing:0;line-height:18px;text-align:center}
+.chg p{margin:6px 0 0;font-size:15.5px;line-height:1.45}
+.chg-b{padding:14px 16px;border-radius:16px;background:#f5f6f6;color:#6a7a72;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.1s + .1s),opacity .7s}
+.chg-b em{color:#9a6b6b}.chg-b em::before{content:"✕";background:#f3dede;color:#b14b4b}
+.chg-b p{text-decoration:line-through;text-decoration-color:rgba(177,75,75,.35);text-decoration-thickness:1.5px}
+.chg-line{height:34px;display:flex;justify-content:center;position:relative}
+.chg-line::before{content:"";width:2px;height:100%;background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--c) 50%,#fff) 0 4px,transparent 4px 8px)}
+.chg-line i{position:absolute;top:0;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent);animation:flow 2.2s ease-in-out infinite}
+@keyframes flow{0%{transform:translateY(0)}60%,100%{transform:translateY(24px)}}
+.chg-a{padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);color:#14221b;font-weight:600;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.1s + .35s)}
+.chg-a em{color:var(--c);filter:brightness(.8)}.chg-a em::before{content:"✓";background:var(--c);color:#fff;filter:none}
+.chg.wait{transform:translateY(30px)}
+.chg.wait .chg-b{transform:translateX(-18px)}
+.chg.wait .chg-a{transform:translateY(16px) scale(.97)}
+.chg.wait.in{transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.1s),box-shadow .45s,border-color .45s}
+.chg.wait.in:hover{transform:translateY(-6px);transition-delay:0s}
+.chg.in .chg-b,.chg.in .chg-a{transform:none}
+@media(max-width:600px){.chg{padding:16px}.chg:hover{transform:none}}
+
+.rv{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.rv.pre{transform:translateY(40px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.pre{transform:none}}
+</style>
+<link rel="icon" href="logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/favicon-180.png">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav><div class="wrap">
+ <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 22V34L32 16 8 34V22Z" fill="#2fa35a"/><path d="M32 21 56 39V47L32 29 8 47V39Z" fill="#ffb020"/><path d="M32 34 56 52V60L32 42 8 60V52Z" fill="#ff6a3d"/></svg>The Future Stack</a>
+ <ul id="navlist"><li><a href="#home">Home</a></li><li><a href="#kits">Solutions</a></li><li><a href="#projects">Projects</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#contact">Contact</a></li></ul>
+ <a class="btn b1" href="#contact">Free demo</a>
+ <button type="button" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navlist"><span></span></button>
+</div></nav>
+
+<!-- 1. HOME -->
+<header class="home" id="home">
+<div class="scene" aria-hidden="true">
+  <div class="slide on" data-l="Upgrade your business"><img src="img/owner.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>
+  <div class="slide" data-l="Your business on your phone"><img src="img/shop.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+  <div class="slide" data-l="Let AI do the daily work"><img src="img/team.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+  <div class="slide" data-l="Get found in Guwahati"><img src="img/city.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+  <div class="veil"></div>
+ </div>
+  <div class="sdots" id="sdots" role="group" aria-label="Background scenes"></div>
+ <div class="hin">
+  <div>
+   <span class="where"><i></i><span id="htag">AI and technology for your business · Guwahati, Assam</span></span>
+   <div aria-live="polite"><h1 id="h1t"><span class="c1" style="--d:0">Upgrade</span> <span style="--d:1">your</span> <span class="c2" style="--d:2">business.</span></h1>
+   <p class="sub" id="hsub">Improve your business with AI and technology.</p></div>
+   <div class="cta"><a class="btn b1" href="#contact">Book a free demo</a><a class="btn b2" href="https://wa.me/916209242248?text=Hi%2C%20I%20would%20like%20a%20free%20demo%20of%20The%20Future%20Stack">Chat on WhatsApp</a></div>
+  </div>
+ </div>
+</header>
+<div class="works"><div class="wrap"><span>Works with</span><b>Tally</b><b>Google Sheets</b><b>WhatsApp</b><b>AppSheet</b><b>Gmail</b><b>AI assistants</b></div></div>
+
+<section class="band help" id="kits">
+ <div class="wrap">
+  <div class="rv"><h2>Business software that fits how you work</h2><p class="lead">Start with one. Add more as you grow.</p></div>
+  <div class="tabs soltabs" id="soltabs" role="group" aria-label="Filter solutions"></div>
+  <div class="sols" id="dos" aria-label="Our business solutions"></div>
+  <div class="rv" style="margin-top:clamp(56px,7vw,90px)"><h2>What changes after the upgrade</h2></div>
+  <div class="fixes" id="fixes"></div>
+  <div class="rv" style="margin-top:clamp(56px,7vw,90px)"><h2>How we work with you</h2></div>
+  <div class="steps rv">
+   <div class="st3" style="--c:#ff6a3d"><b>1</b><h3>Free business check</h3><p>We find where your team loses time.</p></div>
+   <div class="st3" style="--c:#1e88c9"><b>2</b><h3>Set up in about two weeks</h3><p>We connect your data, Tally and WhatsApp.</p></div>
+   <div class="st3" style="--c:#2fa35a"><b>3</b><h3>Train, launch, support</h3><p>We train your team and stay on call.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2. PROJECTS -->
+<section class="band" id="projects">
+ <div class="wrap">
+  <div class="head rv">
+   <div><h2>Our work</h2><p class="lead">Live tools and client concepts. Tap a card for details.</p></div>
+   <div class="tabs" role="group" aria-label="Filter projects" id="tabs"></div>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+ </div>
+</section>
+
+<!-- 3. TESTIMONIALS -->
+<section class="band testi" id="testimonials">
+ <div class="wrap">
+  <div class="thead rv">
+   <div><h2>What clients say</h2><span class="tnote">Sample quotes</span></div>
+   <div class="arrows"><button type="button" id="tp" aria-label="Previous testimonial">←</button><button type="button" id="tn" aria-label="Next testimonial">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Testimonials"></div>
+ </div>
+</section>
+
+<!-- 4. CONTACT -->
+<section class="band contact" id="contact">
+ <div class="wrap cgrid">
+  <div class="rv">
+   <h2>Ready to upgrade your business?</h2>
+   <p class="lead">We reply within a day.</p>
+   <div class="cinfo">
+    <a class="ci" href="https://wa.me/916209242248"><i style="background:#25d366">wa</i><div><small>WhatsApp</small><span>+91 62092 42248</span></div></a>
+    <a class="ci" href="mailto:thefuturestacks@gmail.com"><i style="background:var(--gold)">@</i><div><small>Email</small><span>thefuturestacks@gmail.com</span></div></a>
+   </div>
+  </div>
+  <form id="form" class="rv" novalidate>
+   <h3>Book your free business check</h3>
+   <div class="two">
+    <label for="f-name">Your name<input id="f-name" autocomplete="name"></label>
+    <label for="f-phone">Phone or WhatsApp<input id="f-phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+   </div>
+   <div class="two">
+    <label for="f-need">What do you need?<select id="f-need"><option value="">Choose a solution</option><option>Attendance System</option><option>HR and Payroll</option><option>CRM</option><option>Lead Management</option><option>Task Management</option><option>ERP</option><option>Tally Integration</option><option>Billing and GST</option><option>Automation and AI</option><option>Business Website</option><option>Not sure, need advice</option></select></label>
+    <label for="f-type">Business type<select id="f-type"><option value="">Choose your business</option><option>Shop or retail</option><option>Distributor or wholesale</option><option>Manufacturing</option><option>School or coaching</option><option>Clinic or pharmacy</option><option>CA or tax practice</option><option>Restaurant or hotel</option><option>Office or services</option><option>Other</option></select></label>
+   </div>
+   <label for="f-msg">Message (optional)<textarea id="f-msg" rows="3" placeholder="Anything we should know?"></textarea></label>
+   <button class="btn b1" type="submit" style="justify-self:start">Send on WhatsApp</button>
+   <div id="done" role="status"></div>
+  </form>
+ </div>
+</section>
+<footer><div class="wrap fgrid">
+ <div><b class="flogo" style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 22V34L32 16 8 34V22Z" fill="#2fa35a"/><path d="M32 21 56 39V47L32 29 8 47V39Z" fill="#ffb020"/><path d="M32 34 56 52V60L32 42 8 60V52Z" fill="#ff6a3d"/></svg>The Future Stack</b><p>AI and automation for businesses in Assam.</p></div>
+ <div><b>Solutions</b><a href="#kits">Attendance and HR</a><a href="#kits">CRM and leads</a><a href="#kits">ERP and Tally</a><a href="#kits">Billing and websites</a></div>
+ <div><b>Company</b><a href="#projects">Our work</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a></div>
+ <div><b>Reach us</b><a href="https://wa.me/916209242248">+91 62092 42248</a><a href="mailto:thefuturestacks@gmail.com">thefuturestacks@gmail.com</a><span>Guwahati, Assam</span></div>
+</div><div class="wrap fbase">© 2026 The Future Stack. All rights reserved.</div></footer>
+<a class="wa" href="https://wa.me/916209242248?text=Hi%2C%20I%20found%20The%20Future%20Stack%20website" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#25d366" d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3 0 .5.6 1 1.4 1.9 2.4 2.5.3.2.5.2.7 0l.8-1c.2-.2.4-.3.6-.2l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.3-.6 1.7-.6.5-1.4.8-2.2.6-1.6-.4-3-1.2-4.2-2.4-1-1-1.9-2.2-2.4-3.6-.3-.9 0-1.9.7-2.5z"/></svg><span>Chat with us</span></a>
+
+<script>
+/* ================================================================
+   PROJECT PAGES: edit this list to update each project's page.
+   status : "Demo" | "Testing" | "Live"
+   demo / live / video : paste a full link (https://...), or leave "" to show "Coming soon"
+   features : list of short lines
+   pricing  : plans; price "" shows "Price on request"
+   needs    : what the client has to give us
+   ================================================================ */
+window.PROJECT_PAGES={
+ router:{status:'Live',demo:'',live:'https://www.iamhimanshu.in/automation-router',video:'',
+  features:['Triggers from WhatsApp, Telegram, email and forms','Routes each message to the right sheet, app or person','AppSheet and Google Sheets sync','Logs every run so nothing is missed','Runs on a small server with Docker'],
+  pricing:[{n:'Setup',p:'',d:'One-time setup of your workflows'},{n:'Monthly care',p:'',d:'Hosting, monitoring and small changes'}],
+  needs:['List of channels you use (WhatsApp, email, Telegram)','Where each type of message should go','Access to your Google Sheets or AppSheet app'],time:'1 to 2 weeks'},
+ tax:{status:'Demo',demo:'',live:'',video:'',
+  features:['Client list with PAN, GSTIN and documents','GSTR and ITR due-date calendar','Automatic WhatsApp and email reminders to clients','Staff logins with task assignment','Fee tracking and pending payment list'],
+  pricing:[{n:'Starter',p:'',d:'For a small practice, up to 2 staff'},{n:'Office',p:'',d:'For a growing office with more staff'},{n:'Custom',p:'',d:'Your own forms and reports'}],
+  needs:['Client list in Excel (name, PAN, GSTIN, phone)','Staff names and roles','Your fee list and reminder wording'],time:'2 to 3 weeks'},
+ crm:{status:'Demo',demo:'',live:'',video:'',
+  features:['Leads from website, WhatsApp and calls in one pipeline','Assign leads to each salesperson','Follow-up reminders and daily task list','Deal stages from new to won','Owner reports: leads, conversions, sources'],
+  pricing:[{n:'Starter',p:'',d:'Up to 3 users'},{n:'Team',p:'',d:'Up to 10 users with reports'},{n:'Custom',p:'',d:'Your own stages and integrations'}],
+  needs:['Your current lead list (Excel or notebook photos)','Sales team names and phone numbers','How you want leads assigned'],time:'2 weeks'},
+ tally:{status:'Testing',demo:'',live:'',video:'',
+  features:['Sales, purchase, stock and dues from Tally','Mobile dashboard for the owner','Daily 8 AM summary on WhatsApp','Party-wise outstanding with reminders','Works with your existing Tally, no change for the accountant'],
+  pricing:[{n:'Single company',p:'',d:'One Tally company, one dashboard'},{n:'Multi company',p:'',d:'Several companies or branches'}],
+  needs:['Tally Prime running on an office computer','Internet on that computer','Which reports you check most often'],time:'1 to 2 weeks'},
+ sheets:{status:'Demo',demo:'',live:'',video:'',
+  features:['Order form that fills the sheet by itself','Invoice PDF from one row with a click','Daily summary email to the owner','Stock and payment alerts','No new software for your team to learn'],
+  pricing:[{n:'One workflow',p:'',d:'One sheet automated end to end'},{n:'Bundle',p:'',d:'Up to three connected workflows'}],
+  needs:['Your current Google Sheet or Excel file','Your invoice format','Who should get the summary'],time:'About 1 week'},
+ biz:{status:'Demo',demo:'',live:'',video:'',
+  features:['English and Assamese pages','Click-to-call and WhatsApp buttons','Enquiry form sent to your WhatsApp','Google Maps and Google Business listing','Fast on mobile, basic SEO included'],
+  pricing:[{n:'Basic',p:'',d:'Up to 5 pages'},{n:'Business',p:'',d:'More pages, gallery and blog'},{n:'Care plan',p:'',d:'Yearly hosting, updates and backups'}],
+  needs:['Logo and photos of your shop or work','Business details: address, timings, services','Domain name, or we help you buy one'],time:'1 to 2 weeks'}
+};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* what we do */
+const ico=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const dos=[
+ {c:'#ff6a3d',t:'Attendance System',s:'Attendance from every staff phone.',f:['GPS and selfie check-in','Shift and late-mark rules','Monthly report in one tap'],i:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>'},
+ {c:'#d6202f',t:'HR and Payroll',s:'Leave, salary and records in one place.',f:['Leave requests and approvals','Salary, PF and ESI calculation','Salary slips sent on WhatsApp'],i:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4h5M16 8h5M18 12h3"/>'},
+ {c:'#1e88c9',t:'CRM',s:'Every customer and deal in one list.',f:['Customer history and notes','Deal stages and team tasks','Follow-up reminders'],i:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'},
+ {c:'#7a4bd1',t:'Lead Management',s:'Every lead captured, none forgotten.',f:['Auto capture from every channel','Assign leads to your team','Source report: what brings sales'],i:'<path d="M3 4h18l-7 8v6l-4 2v-8z"/>'},
+ {c:'#155c3a',t:'ERP',s:'Stock, sales and accounts connected.',f:['Inventory across branches','Purchase and sales orders','Owner dashboard on mobile'],i:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'},
+ {c:'#2fa35a',t:'Tally Integration',s:'Your Tally numbers, anywhere.',f:['Live sales, dues and stock','Daily summary on WhatsApp','Sync with your CRM or ERP'],i:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15l3-3 3 2 4-5"/>'},
+ {c:'#3f51b5',t:'Task Management',s:'Track work without calling anyone.',f:['Assign tasks with due dates','Daily reminders on WhatsApp','Progress board for the owner'],i:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>'},
+ {c:'#ffb020',t:'Billing and GST',s:'Fast GST bills and reminders.',f:['GST invoices in seconds','Low-stock alerts','Automatic payment reminders'],i:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'},
+ {c:'#0f8f8a',t:'Automation and AI',s:'Work that runs on its own.',f:['Google Sheets automation','AI assistant for your data','WhatsApp and email alerts'],i:'<path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/>'},
+ {c:'#e8407a',t:'Business Website',s:'A website that brings enquiries.',f:['English and Assamese','WhatsApp and lead form','Google listing setup'],i:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'}];
+const fixes=[['Attendance','Paper register, late marks and arguments every month','Phone check-in with location, report in one tap','#ff6a3d'],['HR and Payroll','Salary totalled by hand, slips made one by one','Salary slips ready in minutes, sent on WhatsApp','#d6202f'],['CRM and Leads','Enquiries lost in WhatsApp groups and notebooks','Every lead on one list with a follow-up date','#1e88c9'],['Task Management','Chasing staff on calls to know if work is done','Every task tracked, reminders go out on their own','#3f51b5'],['ERP','Stock, purchase and sales in separate registers','One system the owner checks on the phone','#155c3a'],['Billing and GST','Calling customers one by one for payment','Polite reminders go out on their own','#ffb020'],['Tally','Reports stuck on the office computer','Sales, dues and stock on your phone at 8 AM','#2fa35a'],['Automation and AI','Too many Excel files, nobody knows which is right','One sheet that updates itself','#155c3a']];
+fixes.push(['AI assistant','Digging through files to answer a simple question','Ask "How much is pending this month?" and get the answer','#e8407a']);
+$('#fixes').innerHTML=fixes.map(([k,a,b,c],i)=>`<article class="chg" style="--c:${c};--i:${i%2}"><div class="chg-h"><span class="chg-tag">${k}</span><span class="chg-n">${String(i+1).padStart(2,'0')}</span></div><div class="chg-b"><em>Before</em><p>${a}</p></div><div class="chg-line" aria-hidden="true"><i></i></div><div class="chg-a"><em>After</em><p>${b}</p></div></article>`).join('');
+if('IntersectionObserver' in window&&!still){const co=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');co.unobserve(en.target)}}),{threshold:.2});document.querySelectorAll('.chg').forEach(c=>{c.classList.add('wait');co.observe(c)})}
+const grp={"Attendance System": "people", "HR and Payroll": "people", "Task Management": "people", "CRM": "sales", "Lead Management": "sales", "Business Website": "sales", "ERP": "ops", "Tally Integration": "ops", "Billing and GST": "ops", "Automation and AI": "ops"};
+const chk='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('#dos').innerHTML=dos.map((d,i)=>`<article class="sol" data-g="${grp[d.t]||'ops'}" style="--c:${d.c};--i:${i%3}"><div class="sh"><span class="ic">${ico(d.i)}</span><span class="num">${String(i+1).padStart(2,'0')}</span></div><h3>${d.t}</h3><p>${d.s}</p><ul>${d.f.map((x,j)=>`<li style="--j:${j}"><i>${chk}</i>${x}</li>`).join('')}</ul><a class="ask" href="#contact" data-need="${d.t}">Ask about this <span aria-hidden="true">→</span></a></article>`).join('');
+const sg=[['all','All solutions'],['people','Team and HR'],['sales','Sales and customers'],['ops','Accounts and operations']];
+$('#soltabs').innerHTML=sg.map(([v,l],i)=>`<button type="button" data-g="${v}" aria-pressed="${i==0}">${l}</button>`).join('');
+$('#soltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $('#soltabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+ const g=b.dataset.g;document.querySelectorAll('.sol').forEach(c=>{const show=g=='all'||c.dataset.g==g;c.hidden=!show;if(show){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}})});
+document.querySelectorAll('.sol .ask').forEach(a=>a.addEventListener('click',()=>{const f=document.getElementById('f-need');if(f)f.value=a.dataset.need}));
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');so.unobserve(en.target)}}),{threshold:.15});
+ document.querySelectorAll('.sol').forEach(c=>{c.classList.add('wait');so.observe(c)})}
+
+/* rotating word */
+const words=[['salary slips in minutes','#ff6a3d'],['no lost enquiries','#1e88c9'],['payment reminders on autopilot','#d6202f'],['Tally on your phone','#2fa35a'],['sheets that update themselves','#155c3a'],['more calls from Google','#e8407a']];
+const wd=$('#word');let wi=0;
+if(!still&&wd)setInterval(()=>{wi=(wi+1)%words.length;wd.animate([{transform:'rotateX(0)'},{transform:'rotateX(90deg)'}],{duration:200}).onfinish=()=>{wd.textContent=words[wi][0];wd.style.background=words[wi][1];wd.animate([{transform:'rotateX(-90deg)'},{transform:'rotateX(0)'}],{duration:240})}},2300);
+
+
+
+/* hero slideshow */
+const slides=[...document.querySelectorAll('.slide')],sd=$('#sdots');let si=0,stimer;
+sd.innerHTML=slides.map((x,i)=>`<button type="button" id="sd-${i}" aria-label="Show ${x.dataset.l}" aria-pressed="${i==0}"></button>`).join('')+`<span id="slabel">${slides[0].dataset.l}</span>`;
+
+const copy=[
+ {t:'AI and technology for your business',h:[['Upgrade','c1'],['your'],['business.','c2']],s:'Improve your business with AI and technology.'},
+ {t:'Live dashboards',h:[['Your'],['business,'],['on','c2'],['your','c2'],['phone.','c3']],s:'Sales, payments and staff in one live dashboard.'},
+ {t:'Smart automation',h:[['Let','c1'],['AI','c3'],['do'],['the'],['daily'],['work.','c2']],s:'Reminders, invoices and follow-ups run on their own.'},
+ {t:'Websites and online growth',h:[['Get','c1'],['found.','c1'],['Get'],['calls.'],['Grow.','c3']],s:'A website that brings calls and WhatsApp enquiries.'}];
+const hero=$('.hin'),h1t=$('#h1t'),hsub=$('#hsub'),htag=$('#htag');
+const setCopy=i=>{const c=copy[i%copy.length];
+ const put=()=>{h1t.innerHTML=c.h.map(([w,k],j)=>`<span class="${k||''}" style="--d:${j}">${w}</span>`).join(' ');hsub.textContent=c.s;htag.textContent=c.t+' · Guwahati, Assam';hero.classList.remove('swap')};
+ if(still){put();return}
+ hero.classList.add('swap');setTimeout(put,460)};
+const show=i=>{si=i;setCopy(i);slides.forEach((x,k)=>x.classList.toggle('on',k==i));sd.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));$('#slabel').textContent=slides[i].dataset.l};
+const run=()=>{clearInterval(stimer);if(!still)stimer=setInterval(()=>show((si+1)%slides.length),5000)};
+sd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.id.split('-')[1]);run()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(stimer);else run()});
+run();
+
+/* parallax */
+const lays=document.querySelectorAll('.lay');
+let px=0,py=0,sy=0;
+const par=()=>lays.forEach(l=>{const z=+l.dataset.z;l.style.transform=`translate(${px*z}px,${py*z*.5+sy*z*.012}px)`});
+if(!still){addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;par()},{passive:true});
+ addEventListener('scroll',()=>{sy=Math.min(scrollY,900);par()},{passive:true})}
+
+
+/* projects */
+const art={
+ ats:'<svg viewBox="0 0 300 210"><rect x="30" y="16" width="140" height="180" rx="12" fill="#fff"/><g fill="#dfeae2"><rect x="48" y="40" width="80" height="10" rx="5"/><rect x="48" y="62" width="104" height="8" rx="4"/><rect x="48" y="80" width="92" height="8" rx="4"/><rect x="48" y="98" width="100" height="8" rx="4"/><rect x="48" y="128" width="70" height="8" rx="4"/></g><circle cx="220" cy="100" r="56" fill="#fff"/><circle cx="220" cy="100" r="42" fill="none" stroke="#dfeae2" stroke-width="12"/><circle cx="220" cy="100" r="42" fill="none" stroke="#2fa35a" stroke-width="12" stroke-dasharray="210 264" transform="rotate(-90 220 100)" stroke-linecap="round"/><text x="220" y="108" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="26" fill="#13261d">82%</text></svg>',
+ router:'<svg viewBox="0 0 300 210"><circle cx="150" cy="105" r="34" fill="#fff"/><text x="150" y="111" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" fill="#13261d">Router</text><g stroke="#fff" stroke-width="3" stroke-dasharray="5 6"><path d="M116 92 L60 50M116 118 L60 160M184 92 L240 50M184 118 L240 160"/></g><g fill="#fff"><circle cx="50" cy="44" r="22"/><circle cx="50" cy="166" r="22"/><circle cx="250" cy="44" r="22"/><circle cx="250" cy="166" r="22"/></g><g font-family="Inter" font-weight="700" font-size="11" text-anchor="middle" fill="#13261d"><text x="50" y="48">WA</text><text x="50" y="170">Mail</text><text x="250" y="48">TG</text><text x="250" y="170">Sheet</text></g></svg>',
+ crypto:'<svg viewBox="0 0 300 210"><rect x="20" y="20" width="260" height="170" rx="14" fill="#fff"/><path d="M40 150 L80 120 L110 132 L150 82 L190 100 L230 56 L260 70" fill="none" stroke="#ff6a3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 150 L80 120 L110 132 L150 82 L190 100 L230 56 L260 70 V170 H40Z" fill="#ff6a3d" opacity=".12"/><circle cx="58" cy="44" r="12" fill="#ffb020"/><rect x="78" y="38" width="60" height="12" rx="6" fill="#dfeae2"/></svg>',
+ weather:'<svg viewBox="0 0 300 210"><rect x="20" y="20" width="260" height="170" rx="14" fill="#fff"/><circle cx="100" cy="86" r="30" fill="#ffb020"/><path d="M110 120a24 24 0 0 1 44-14 20 20 0 0 1 32 16h-80a16 16 0 0 1 4-2z" fill="#bfe6ff"/><text x="210" y="100" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="40" fill="#13261d">24°</text><g fill="#dfeae2"><rect x="40" y="150" width="40" height="22" rx="6"/><rect x="90" y="150" width="40" height="22" rx="6"/><rect x="140" y="150" width="40" height="22" rx="6"/><rect x="190" y="150" width="40" height="22" rx="6"/></g></svg>',
+ tax:'<svg viewBox="0 0 300 210"><rect x="20" y="20" width="260" height="170" rx="14" fill="#fff"/><g fill="#d9f2e1"><rect x="36" y="36" width="66" height="40" rx="8"/><rect x="112" y="36" width="66" height="40" rx="8"/></g><rect x="188" y="36" width="76" height="40" rx="8" fill="#ffe0ea"/><g fill="#1e88c9"><rect x="44" y="130" width="20" height="44" rx="3"/><rect x="74" y="112" width="20" height="62" rx="3"/><rect x="104" y="140" width="20" height="34" rx="3"/><rect x="134" y="98" width="20" height="76" rx="3"/></g><rect x="176" y="96" width="88" height="78" rx="10" fill="#155c3a"/><text x="220" y="142" fill="#fff" font-size="18" font-family="Inter" text-anchor="middle" font-weight="700">GST</text></svg>',
+ crm:'<svg viewBox="0 0 300 210"><rect x="20" y="20" width="260" height="170" rx="14" fill="#fff"/><g fill="#f4f9f5"><rect x="32" y="36" width="74" height="140" rx="8"/><rect x="113" y="36" width="74" height="140" rx="8"/><rect x="194" y="36" width="74" height="140" rx="8"/></g><g fill="#fff" stroke="#e8407a" stroke-width="2"><rect x="40" y="50" width="58" height="24" rx="6"/><rect x="40" y="82" width="58" height="24" rx="6"/><rect x="121" y="50" width="58" height="24" rx="6"/><rect x="202" y="50" width="58" height="24" rx="6"/></g><rect x="121" y="88" width="58" height="24" rx="6" fill="#ffb020"/></svg>',
+ tally:'<svg viewBox="0 0 300 210"><rect x="22" y="58" width="92" height="92" rx="20" fill="#fff"/><text x="68" y="110" font-size="18" font-family="Inter" text-anchor="middle" font-weight="700" fill="#155c3a">Tally</text><rect x="186" y="58" width="92" height="92" rx="20" fill="#13261d"/><text x="232" y="110" font-size="16" font-family="Inter" text-anchor="middle" font-weight="700" fill="#fff">Web</text><path d="M120 92 H180" stroke="#fff" stroke-width="4" stroke-dasharray="6 8"/><path d="M180 118 H120" stroke="#13261d" stroke-width="4" stroke-dasharray="6 8"/></svg>',
+ sheets:'<svg viewBox="0 0 300 210"><rect x="30" y="20" width="240" height="172" rx="12" fill="#fff"/><g stroke="#dfeae2" stroke-width="2"><path d="M30 54H270M30 88H270M30 122H270M30 156H270M90 20V192M150 20V192M210 20V192"/></g><g fill="#2fa35a" opacity=".85"><rect x="96" y="60" width="48" height="22" rx="3"/><rect x="156" y="60" width="48" height="22" rx="3"/><rect x="96" y="94" width="48" height="22" rx="3"/><rect x="156" y="128" width="48" height="22" rx="3"/></g><rect x="216" y="94" width="48" height="56" rx="3" fill="#ffb020"/></svg>',
+ biz:'<svg viewBox="0 0 300 210"><rect x="20" y="20" width="260" height="170" rx="14" fill="#fff"/><rect x="20" y="20" width="260" height="76" rx="14" fill="#ff6a3d"/><rect x="40" y="42" width="120" height="12" rx="6" fill="#fff"/><rect x="40" y="64" width="60" height="16" rx="8" fill="#ffb020"/><g fill="#f4f9f5"><rect x="40" y="112" width="66" height="62" rx="8"/><rect x="117" y="112" width="66" height="62" rx="8"/><rect x="194" y="112" width="66" height="62" rx="8"/></g><text x="262" y="40" fill="#fff" font-size="12" font-family="Inter" text-anchor="end">অসমীয়া | EN</text></svg>'};
+const P=[
+ {a:'router',k:'real',c:'#e8407a',t:'Multi-Channel Automation Router',d:'Trigger-based workflows connecting WhatsApp, Telegram, email, AppSheet and Google Sheets.',s:['Python','FastAPI','Docker'],l:'https://www.iamhimanshu.in/automation-router',g:'https://github.com/iamhimanshu108/automation-router'},
+ {a:'tax',k:'sample',c:'#155c3a',t:'Tax practice manager',d:'Client records, GSTR and ITR deadlines and automatic reminders for a CA or tax office.',s:['GST','Reminders','Staff logins']},
+ {a:'crm',k:'sample',c:'#ff6a3d',t:'Sales CRM',d:'Website and WhatsApp leads in one pipeline with follow-ups for every salesperson.',s:['Pipeline','WhatsApp','Reports']},
+ {a:'tally',k:'sample',c:'#ffb020',t:'Tally to web dashboard',d:'Sales, stock and dues from Tally on a live dashboard the owner opens on a phone.',s:['Tally','Live sync','Mobile']},
+ {a:'sheets',k:'sample',c:'#2fa35a',t:'Self-running Google Sheets',d:'Order sheets that fill themselves, invoices from a row and a daily summary email.',s:['Apps Script','Invoices']},
+ {a:'biz',k:'sample',c:'#e8407a',t:'Bilingual business website',d:'A site in English and Assamese with maps, click-to-call and enquiry capture.',s:['Bilingual','SEO','Maps']}];
+const cats=[['all','All'],['real','Live projects'],['sample','Client concepts']];
+$('#tabs').innerHTML=cats.map(([v,l],i)=>`<button type="button" id="tab-${v}" data-v="${v}" aria-pressed="${i==0}">${l}</button>`).join('');
+$('#pgrid').innerHTML=P.map(p=>`<article class="pc rv" data-k="${p.k}"><div class="pic" style="--c:${p.c}"><span class="badge ${p.k=='sample'?'s':''}"><i></i>${p.k=='real'?'Live project':'Sample concept'}</span>${art[p.a]}</div><div class="pb"><h3>${p.t}</h3><p>${p.d}</p><div class="chips">${p.s.map(x=>`<em>${x}</em>`).join('')}</div><a class="more" href="#p/${p.a}">View project page <span aria-hidden="true">→</span></a></div></article>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+ document.querySelectorAll('.pc').forEach(c=>{const on=b.dataset.v=='all'||c.dataset.k==b.dataset.v;c.classList.toggle('hide',!on);if(on&&!still)c.animate([{transform:'translateY(24px) scale(.95)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.3,1.4,.5,1)'})})});
+if(!still)document.querySelectorAll('.pc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+/* testimonials (samples) */
+const T=[
+ {q:'Our enquiries used to get lost in WhatsApp. Now every lead lands in one list and nobody forgets a follow-up.',w:'Owner, hardware distributor',p:'Guwahati',c:'#e8407a'},
+ {q:'GST deadlines for all our clients are on one calendar, and reminders go out on their own. Filing season is calm now.',w:'Partner, tax consultancy',p:'Dispur',c:'#1e88c9'},
+ {q:'They built our hotel site in English and Assamese. Guests find us on Google and call straight from the page.',w:'Manager, guest house',p:'Kamakhya',c:'#2fa35a'},
+ {q:'I check today\'s sales and stock from Tally on my phone before I even reach the shop.',w:'Owner, retail store',p:'Fancy Bazaar',c:'#ff6a3d'},
+ {q:'Our order sheet fills itself and sends invoices. Two hours of copy-paste every evening, gone.',w:'Founder, tea packaging startup',p:'Jorabat',c:'#ffb020'}];
+const rail=$('#rail');
+rail.innerHTML=T.map((t,i)=>`<figure class="q" style="--c:${t.c};--r:${[-1.5,1,-.5,1.5,-1][i]}deg;margin:0"><blockquote>${t.q}</blockquote><figcaption class="by"><span class="av">${t.w[0]}</span><div><b>${t.w}</b><small>${t.p} · sample</small></div><span class="stars" style="margin-left:auto" aria-label="5 stars">★★★★★</span></figcaption></figure>`).join('');
+const step=d=>{const q=rail.querySelector('.q');rail.scrollBy({left:d*(q.offsetWidth+20),behavior:still?'auto':'smooth'})};
+$('#tp').addEventListener('click',()=>step(-1));$('#tn').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();step(1)}if(e.key=='ArrowLeft'){e.preventDefault();step(-1)}});
+let hold=false;rail.addEventListener('pointerenter',()=>hold=true);rail.addEventListener('pointerleave',()=>hold=false);
+if(!still)setInterval(()=>{if(hold)return;if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4)rail.scrollTo({left:0,behavior:'smooth'});else step(1)},4500);
+
+/* contact pick */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#f-name').value.trim(),d=$('#done');
+ if(!n){$('#f-name').focus();d.textContent='Please add your name so we know who to reply to.';d.classList.add('show');return}
+ const msg=`Hi, I'm ${n}. I'm interested in: ${$('#f-need').value||'a free demo'}.${$('#f-type').value?' Business type: '+$('#f-type').value+'.':''} ${$('#f-msg').value.trim()}`.trim();
+ d.textContent=`Thanks, ${n}! Tap below to send your enquiry to us on WhatsApp.`;
+ const a=document.createElement('a');a.href='https://wa.me/916209242248?text='+encodeURIComponent(msg);a.textContent='Open WhatsApp and send';d.append(document.createElement('br'),a);d.classList.add('show')});
+
+/* progress + active nav */
+const prog=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+const links=[...document.querySelectorAll('nav ul a')];
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['home','kits','projects','testimonials','contact'].forEach(id=>nio.observe(document.getElementById(id)));
+const menu=$('#menu'),nl=$('#navlist');
+const setM=o=>{nl.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')};
+menu.addEventListener('click',()=>setM(!nl.classList.contains('open')));
+nl.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&nl.classList.contains('open')){setM(false);menu.focus()}});
+
+/* reveal (movement only) */
+if(!still){const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');rio.unobserve(e.target)}}),{threshold:.1});
+ document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');rio.observe(el)}})}
+}
+
+/* project pages */
+const PG=window.PROJECT_PAGES||{};
+const pp=document.createElement('div');pp.id='ppage';pp.setAttribute('role','dialog');pp.setAttribute('aria-modal','true');pp.hidden=true;document.body.append(pp);
+const btnL=(u,l,ic)=>u?`<a class="pbtn" href="${u}" target="_blank" rel="noopener">${ic} ${l} ↗</a>`:`<span class="pbtn off">${ic} ${l}<small>Coming soon</small></span>`;
+let lastY=0;
+function openP(id){const p=P.find(x=>x.a==id),d=PG[id];if(!p||!d)return closeP(true);
+ if(pp.hidden)lastY=scrollY;
+ const st=(d.status||'Demo').toLowerCase();
+ pp.innerHTML=`<div class="pp-bar"><button type="button" class="pp-back">← Back to projects</button><span class="pp-st ${st}"><i></i>${d.status||'Demo'}</span></div>
+ <header class="pp-hero" style="--c:${p.c}"><div class="pp-in"><div><small class="pp-k">${p.k=='real'?'Live project':'Client concept'} · The Future Stack</small><h1>${p.t}</h1><p>${p.d}</p><div class="pp-btns">${btnL(d.demo,'Demo','▶')}${btnL(d.live,'Live site','◉')}${btnL(d.video,'Demo video','🎬')}</div></div><div class="pp-art">${art[p.a]||''}</div></div></header>
+ <div class="pp-body" style="--c:${p.c}">
+  <section><h2>Features</h2><ul class="pp-feat">${(d.features||[]).map(f=>`<li><i>✓</i>${f}</li>`).join('')}</ul></section>
+  <section><h2>Pricing</h2><div class="pp-price">${(d.pricing||[]).map(x=>`<div><b>${x.n}</b><strong>${x.p||'Price on request'}</strong><span>${x.d||''}</span></div>`).join('')}</div><p class="pp-note">Final price depends on your business size and changes needed. Ask for a quote on WhatsApp.</p></section>
+  <section><h2>What we need from you</h2><ol class="pp-needs">${(d.needs||[]).map(n=>`<li>${n}</li>`).join('')}</ol>${d.time?`<p class="pp-time">Typical setup time: <b>${d.time}</b></p>`:''}</section>
+  <section class="pp-cta"><h2>Want this for your business?</h2><p>Get a free demo and a fixed quote within a day.</p><a class="btn b1" target="_blank" rel="noopener" href="https://wa.me/916209242248?text=${encodeURIComponent('Hi, I would like a demo of: '+p.t)}">Ask on WhatsApp</a></section>
+ </div>`;
+ pp.hidden=false;pp.scrollTop=0;document.documentElement.classList.add('pp-open');
+ pp.querySelector('.pp-back').addEventListener('click',()=>closeP());pp.querySelector('.pp-back').focus({preventScroll:true});
+ if(!still)pp.animate([{transform:'translateY(30px)',opacity:.4},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function closeP(fromRoute){if(pp.hidden)return;pp.hidden=true;document.documentElement.classList.remove('pp-open');
+ if(!fromRoute&&location.hash.startsWith('#p/'))try{history.pushState(null,'','#projects')}catch(e){};
+ scrollTo(0,lastY)}
+function route(){const m=location.hash.match(/^#p\/([\w-]+)/);m?openP(m[1]):closeP(true)}
+addEventListener('hashchange',route);route();
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!pp.hidden)closeP()});
+$('#pgrid').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.pc');if(!c)return;const a=c.querySelector('.more');if(a)location.hash=a.getAttribute('href')});
+</script>
+</body>
+</html>
