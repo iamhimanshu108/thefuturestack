@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -6,11 +7,14 @@ import { asset, wa } from "@/lib/site";
 
 type Word = [string, ("c1" | "c2" | "c3")?];
 
-const slides: { img: string; label: string; tag: string; words: Word[]; sub: string }[] = [
-  { img: "/img/owner.jpg", label: "Upgrade your business", tag: "AI and technology for your business", words: [["Upgrade", "c1"], ["your"], ["business.", "c2"]], sub: "Improve your business with AI and technology." },
-  { img: "/img/shop.jpg", label: "Your business on your phone", tag: "Live dashboards", words: [["Your"], ["business,"], ["on", "c2"], ["your", "c2"], ["phone.", "c3"]], sub: "Sales, payments and staff in one live dashboard." },
-  { img: "/img/team.jpg", label: "Let AI do the daily work", tag: "Smart automation", words: [["Let", "c1"], ["AI", "c3"], ["do"], ["the"], ["daily"], ["work.", "c2"]], sub: "Reminders, invoices and follow-ups run on their own." },
-  { img: "/img/city.jpg", label: "Get found in Guwahati", tag: "Websites and online growth", words: [["Get", "c1"], ["found.", "c1"], ["Get"], ["calls."], ["Grow.", "c3"]], sub: "A website that brings calls and WhatsApp enquiries." },
+const W = "https://upload.wikimedia.org/wikipedia/commons/thumb";
+
+// Real photos. Wikimedia Commons; credits in components/Footer.tsx.
+const slides: { img: string; pos?: string; flip?: boolean; label: string; tag: string; words: Word[]; sub: string }[] = [
+  { img: `${W}/e/e0/A_view_of_the_server_room_at_The_National_Archives.jpg/1920px-A_view_of_the_server_room_at_The_National_Archives.jpg`, pos: "object-center", label: "Upgrade your business", tag: "AI and technology for your business", words: [["Upgrade", "c1"], ["your"], ["business.", "c2"]], sub: "Improve your business with AI and technology." },
+  { img: `${W}/f/f4/Man_with_smartphone_and_laptop_%28Unsplash%29.jpg/1920px-Man_with_smartphone_and_laptop_%28Unsplash%29.jpg`, flip: true, pos: "object-[30%_center]", label: "Your business on your phone", tag: "Live dashboards", words: [["Your"], ["business,"], ["on", "c2"], ["your", "c2"], ["phone.", "c3"]], sub: "Sales, payments and staff in one live dashboard." },
+  { img: `${W}/7/7f/Code_on_computer_monitor_%28Unsplash%29.jpg/1920px-Code_on_computer_monitor_%28Unsplash%29.jpg`, pos: "object-[60%_center]", label: "Let AI do the daily work", tag: "Smart automation", words: [["Let", "c1"], ["AI", "c3"], ["do"], ["the"], ["daily"], ["work.", "c2"]], sub: "Reminders, invoices and follow-ups run on their own." },
+  { img: "/img/city.jpg", pos: "object-[70%_center]", label: "Get found in Guwahati", tag: "Websites and online growth", words: [["Get", "c1"], ["found.", "c1"], ["Get"], ["calls."], ["Grow.", "c3"]], sub: "A website that brings calls and WhatsApp enquiries." },
 ];
 
 const wordColor = { c1: "text-[#ffc94d]", c2: "text-[#ff8a65]", c3: "text-[#ff8fb1]" };
@@ -39,17 +43,15 @@ export function Hero() {
       {/* background photos */}
       <div className="absolute inset-0" aria-hidden="true">
         {slides.map((sl, k) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             key={sl.img}
-            src={asset(sl.img)}
+            src={sl.img.startsWith("/") ? asset(sl.img) : sl.img}
             alt=""
-            width={1600}
-            height={900}
-            loading={k === 0 ? "eager" : "lazy"}
-            fetchPriority={k === 0 ? "high" : "auto"}
-            decoding="async"
-            className={`absolute inset-0 size-full object-cover object-[70%_center] transition-[opacity,scale] duration-[1400ms] ease-out ${k === i ? "scale-100 opacity-100" : "scale-[1.06] opacity-0"}`}
+            fill
+            sizes="100vw"
+            quality={70}
+            priority={k === 0}
+            className={`object-cover ${sl.pos ?? ""} ${sl.flip ? "-scale-x-100" : ""} transition-[opacity,scale] duration-[1400ms] ease-out ${k === i ? "opacity-100" : "opacity-0"}`}
           />
         ))}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_22_17/0.78)_0%,rgb(10_22_17/0.6)_55%,rgb(10_22_17/0.35)_100%)] lg:bg-[linear-gradient(90deg,rgb(10_22_17/0.86)_0%,rgb(10_22_17/0.62)_42%,rgb(10_22_17/0.12)_75%)]" />

@@ -29,7 +29,13 @@ export function Footer() {
           <span>{site.city}</span>
         </div>
       </div>
-      <div className="wrap mt-8 border-t border-white/10 pt-[18px] text-[13px]">© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
+      <div className="wrap mt-8 flex flex-wrap justify-between gap-2 border-t border-white/10 pt-[18px] text-[13px]">
+        <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+        <span className="text-[#7f958a]">
+          Photos via Wikimedia Commons: server room by{" "}
+          <a className={a} href="https://commons.wikimedia.org/wiki/File:A_view_of_the_server_room_at_The_National_Archives.jpg">The National Archives (UK)</a>, CC BY 3.0; others CC0.
+        </span>
+      </div>
     </footer>
   );
 }
