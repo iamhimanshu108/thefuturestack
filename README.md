@@ -2,16 +2,14 @@
 
 Website for **The Future Stack**, a tech studio in Guwahati, Assam that helps businesses upgrade with AI and technology: attendance, HR and payroll, CRM, ERP, Tally integration, billing and GST, automation and websites.
 
-Built with **Next.js (App Router) + React + TypeScript + Tailwind CSS v4 + Motion**, exported as a static site and deployed to GitHub Pages on every push to `main`.
-
-Live: https://iamhimanshu108.github.io/thefuturestack/
+Built with **Next.js (App Router) + React + TypeScript + Tailwind CSS v4 + Motion**, deployed on Vercel. Every push to `main` goes live automatically.
 
 ## Run it on your computer
 
 ```bash
 npm install
 npm run dev        # open http://localhost:3000
-npm run build      # static site in ./out
+npm run build      # production build
 ```
 
 ## Where to edit
@@ -41,9 +39,8 @@ data/                     all the content
 lib/site.ts               contact details and helpers
 ```
 
-## Deploy
+## Deploy (Vercel)
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`.
-In the repo's **Settings → Pages**, "Source" must be **GitHub Actions**.
-
-Moving to your own domain later: set `NEXT_PUBLIC_BASE_PATH` to `""` in the workflow and `url` in `lib/site.ts`.
+1. Go to https://vercel.com/new and sign in with GitHub.
+2. Import `iamhimanshu108/thefuturestack`. Vercel detects Next.js; keep the defaults and click **Deploy**.
+3. Every push to `main` redeploys. Add your own domain under Project → Settings → Domains.

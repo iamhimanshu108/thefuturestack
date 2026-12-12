@@ -1,13 +1,6 @@
 import type { NextConfig } from "next";
 
-// On GitHub Pages the site lives at /thefuturestack. Set NEXT_PUBLIC_BASE_PATH=""
-// when you move to your own domain (e.g. thefuturestack.in).
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath,
-  trailingSlash: true,
   images: { unoptimized: true },
 };
 
