@@ -8,7 +8,7 @@ export const site = {
   /** Social pages. Leave a link empty ("") to hide that icon. */
   socials: {
     linkedin: "https://www.linkedin.com/company/thefuturestacks",
-    instagram: "",
+    instagram: "https://www.instagram.com/thefuturestack.in/",
   },
   url: process.env.NODE_ENV === "production" ? "https://thefuturestack.in" : "http://localhost:3000",
 };
