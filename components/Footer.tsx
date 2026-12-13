@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site, wa } from "@/lib/site";
 import { LogoMark } from "./Logo";
+import { Socials } from "./Socials";
 
 export function Footer() {
   const col = "grid content-start gap-2";
@@ -11,6 +12,7 @@ export function Footer() {
         <div className={`${col} col-span-2 md:col-span-1`}>
           <b className="flex items-center gap-2.5 font-display text-xl font-extrabold text-white"><LogoMark /> {site.name}</b>
           <p>{site.tagline}</p>
+          <div className="mt-2"><Socials size="size-10" /></div>
         </div>
         <div className={col}>
           <b className="text-[15px] text-white">Solutions</b>

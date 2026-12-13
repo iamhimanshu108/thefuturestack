@@ -5,6 +5,11 @@ export const site = {
   whatsapp: "916209242248",
   whatsappDisplay: "+91 62092 42248",
   email: "thefuturestacks@gmail.com",
+  /** Social pages. Leave a link empty ("") to hide that icon. */
+  socials: {
+    linkedin: "https://www.linkedin.com/company/thefuturestacks",
+    instagram: "",
+  },
   url: process.env.NODE_ENV === "production" ? "https://thefuturestack.in" : "http://localhost:3000",
 };
 

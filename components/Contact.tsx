@@ -5,6 +5,7 @@ import { businessTypes, solutions } from "@/data/solutions";
 import { site, wa } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { Combobox, type Option } from "./Combobox";
+import { Socials } from "./Socials";
 
 const needOptions: Option[] = [
   ...solutions.map((s) => ({ value: s.title, color: s.color, hint: s.summary })),
@@ -67,6 +68,10 @@ export function Contact() {
                 </div>
               </a>
             ))}
+          </div>
+          <div className="mt-6">
+            <small className="mb-2.5 block text-[13px] text-[#b5d8c1]">Follow us</small>
+            <Socials withName />
           </div>
         </Reveal>
 
