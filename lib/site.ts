@@ -5,10 +5,7 @@ export const site = {
   whatsapp: "916209242248",
   whatsappDisplay: "+91 62092 42248",
   email: "thefuturestacks@gmail.com",
-  // Switch to "https://thefuturestack.in" once the domain is connected.
-  url: process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000",
+  url: process.env.NODE_ENV === "production" ? "https://thefuturestack.in" : "http://localhost:3000",
 };
 
 export const wa = (text?: string) =>
