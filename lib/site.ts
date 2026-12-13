@@ -3,12 +3,15 @@ export const site = {
   tagline: "AI and automation for businesses in Assam.",
   city: "Guwahati, Assam",
   whatsapp: "916209242248",
-  whatsappDisplay: "+91 62092 42248",
+  /** Shown instead of the number, which is never printed on the site. */
+  whatsappDisplay: "Chat with us on WhatsApp",
   email: "thefuturestacks@gmail.com",
   /** Social pages. Leave a link empty ("") to hide that icon. */
   socials: {
     linkedin: "https://www.linkedin.com/company/thefuturestacks",
     instagram: "https://www.instagram.com/thefuturestack.in/",
+    substack: "https://substack.com/@thefuturestackdotin",
+    medium: "https://thefuturestack.medium.com/",
   },
   url: process.env.NODE_ENV === "production" ? "https://thefuturestack.in" : "http://localhost:3000",
 };

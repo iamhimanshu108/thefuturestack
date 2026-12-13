@@ -26,7 +26,7 @@ export function Footer() {
         </div>
         <div className={col}>
           <b className="text-[15px] text-white">Reach us</b>
-          <a href={wa()} className={a}>{site.whatsappDisplay}</a>
+          <a href={wa()} className={a}>WhatsApp chat</a>
           <a href={`mailto:${site.email}`} className={a}>{site.email}</a>
           <span>{site.city}</span>
         </div>
