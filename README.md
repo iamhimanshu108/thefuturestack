@@ -32,7 +32,7 @@ Adding a project to `data/projects.ts` creates its page at `/projects/<slug>` au
 ```
 app/
   layout.tsx              nav, footer, WhatsApp button, SEO
-  home/ solutions/ projects/ testimonials/ contact/   one page each (/ redirects to /home)
+  page.tsx                single page: hero, solutions, projects, testimonials, contact
   projects/[slug]/page.tsx one static page per project
 components/               one file per section
 data/                     all the content

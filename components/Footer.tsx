@@ -14,13 +14,13 @@ export function Footer() {
         </div>
         <div className={col}>
           <b className="text-[15px] text-white">Solutions</b>
-          {["Attendance and HR", "CRM and leads", "ERP and Tally", "Billing and websites"].map((l) => <Link key={l} href="/solutions" className={a}>{l}</Link>)}
+          {["Attendance and HR", "CRM and leads", "ERP and Tally", "Billing and websites"].map((l) => <Link key={l} href="/#solutions" className={a}>{l}</Link>)}
         </div>
         <div className={col}>
           <b className="text-[15px] text-white">Company</b>
-          <Link href="/projects" className={a}>Our work</Link>
-          <Link href="/testimonials" className={a}>Testimonials</Link>
-          <Link href="/contact" className={a}>Contact</Link>
+          <Link href="/#projects" className={a}>Our work</Link>
+          <Link href="/#testimonials" className={a}>Testimonials</Link>
+          <Link href="/#contact" className={a}>Contact</Link>
         </div>
         <div className={col}>
           <b className="text-[15px] text-white">Reach us</b>

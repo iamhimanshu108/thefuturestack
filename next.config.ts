@@ -7,7 +7,12 @@ const nextConfig: NextConfig = {
   // Old project URLs keep working.
   async redirects() {
     return [
-      { source: "/", destination: "/home", permanent: true },
+      // Single-page site: old section pages jump to their section.
+      { source: "/home", destination: "/", permanent: false },
+      { source: "/solutions", destination: "/#solutions", permanent: false },
+      { source: "/projects", destination: "/#projects", permanent: false },
+      { source: "/testimonials", destination: "/#testimonials", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
       { source: "/projects/automation-router", destination: "/projects/automationrouter", permanent: true },
       { source: "/projects/tax-practice-manager", destination: "/projects/taxmanager", permanent: true },
       { source: "/projects/sales-crm", destination: "/projects/salescrm", permanent: true },

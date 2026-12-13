@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { asset, wa } from "@/lib/site";
@@ -39,7 +38,7 @@ export function Hero() {
   const s = slides[i];
 
   return (
-    <header className="relative overflow-hidden bg-[#13261d] text-white">
+    <header id="home" className="relative overflow-hidden bg-[#13261d] text-white">
       {/* background photos */}
       <div className="absolute inset-0" aria-hidden="true">
         {slides.map((sl, k) => (
@@ -105,7 +104,7 @@ export function Hero() {
           </AnimatePresence>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link className="btn-primary" href="/contact">Book a free demo</Link>
+            <a className="btn-primary" href="#contact">Book a free demo</a>
             <a className="btn-ghost" href={wa("Hi, I would like a free demo of The Future Stack")}>Chat on WhatsApp</a>
           </div>
         </div>
