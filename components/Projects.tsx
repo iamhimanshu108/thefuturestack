@@ -28,6 +28,7 @@ export function Projects() {
       <div className="wrap">
         <Reveal className="flex flex-wrap items-end justify-between gap-5">
           <div>
+            <span className="eyebrow">Projects</span>
             <h2 className="h2">Our work</h2>
             <p className="lead">Live tools and client concepts. Tap a card for details.</p>
           </div>

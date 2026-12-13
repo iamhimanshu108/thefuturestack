@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, useState } from "react";
-import { groups, solutions, steps } from "@/data/solutions";
+import { groups, solId, solutions, steps } from "@/data/solutions";
 import { Reveal } from "./Reveal";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -25,6 +25,7 @@ export function Solutions() {
     <section id="solutions" className="band bg-mist">
       <div className="wrap">
         <Reveal>
+          <span className="eyebrow">Solutions</span>
           <h2 className="h2">Business software that fits how you work</h2>
           <p className="lead">Start with one. Add more as you grow.</p>
         </Reveal>
@@ -44,6 +45,7 @@ export function Solutions() {
               return (
                 <motion.article
                   key={s.title}
+                  id={solId(s.title)}
                   layout={!still}
                   initial={still ? false : { y: 36, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}
@@ -51,7 +53,12 @@ export function Solutions() {
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.8, delay: (i % 3) * 0.1, ease }}
                   style={{ "--c": s.color } as CSSProperties}
-                  className="card group relative flex flex-col gap-2.5 overflow-hidden p-5 transition-[box-shadow,border-color] duration-500 hover:border-[color-mix(in_srgb,var(--c)_40%,#e3ebe6)] hover:shadow-[0_26px_40px_-24px_rgb(15_42_32/0.45)] sm:p-6"
+                  onPointerMove={(e) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+                    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+                  }}
+                  className="card group relative scroll-mt-24 before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(320px_circle_at_var(--x,50%)_var(--y,0%),color-mix(in_srgb,var(--c)_14%,transparent),transparent_70%)] before:opacity-0 before:transition-opacity before:duration-500 before:content-[''] hover:-translate-y-1.5 hover:before:opacity-100 flex flex-col gap-2.5 overflow-hidden p-5 transition-[box-shadow,border-color,translate] duration-500 hover:border-[color-mix(in_srgb,var(--c)_40%,#e3ebe6)] hover:shadow-[0_26px_40px_-24px_rgb(15_42_32/0.45)] sm:p-6"
                 >
                   <motion.span
                     aria-hidden="true"

@@ -2,18 +2,18 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { asset, wa } from "@/lib/site";
+import { wa } from "@/lib/site";
 
 type Word = [string, ("c1" | "c2" | "c3")?];
 
-const W = "https://upload.wikimedia.org/wikipedia/commons/thumb";
+const U = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=70`;
 
-// Real photos. Wikimedia Commons; credits in components/Footer.tsx.
-const slides: { img: string; pos?: string; flip?: boolean; label: string; tag: string; words: Word[]; sub: string }[] = [
-  { img: `${W}/e/e0/A_view_of_the_server_room_at_The_National_Archives.jpg/1920px-A_view_of_the_server_room_at_The_National_Archives.jpg`, pos: "object-center", label: "Upgrade your business", tag: "AI and technology for your business", words: [["Upgrade", "c1"], ["your"], ["business.", "c2"]], sub: "Improve your business with AI and technology." },
-  { img: `${W}/f/f4/Man_with_smartphone_and_laptop_%28Unsplash%29.jpg/1920px-Man_with_smartphone_and_laptop_%28Unsplash%29.jpg`, flip: true, pos: "object-[30%_center]", label: "Your business on your phone", tag: "Live dashboards", words: [["Your"], ["business,"], ["on", "c2"], ["your", "c2"], ["phone.", "c3"]], sub: "Sales, payments and staff in one live dashboard." },
-  { img: `${W}/7/7f/Code_on_computer_monitor_%28Unsplash%29.jpg/1920px-Code_on_computer_monitor_%28Unsplash%29.jpg`, pos: "object-[60%_center]", label: "Let AI do the daily work", tag: "Smart automation", words: [["Let", "c1"], ["AI", "c3"], ["do"], ["the"], ["daily"], ["work.", "c2"]], sub: "Reminders, invoices and follow-ups run on their own." },
-  { img: "/img/city.jpg", pos: "object-[70%_center]", label: "Get found in Guwahati", tag: "Websites and online growth", words: [["Get", "c1"], ["found.", "c1"], ["Get"], ["calls."], ["Grow.", "c3"]], sub: "A website that brings calls and WhatsApp enquiries." },
+// Real photos from Unsplash (free licence); credits in components/Footer.tsx.
+const slides: { img: string; pos?: string; label: string; tag: string; words: Word[]; sub: string }[] = [
+  { img: U("photo-1577962917302-cd874c4e31d2"), pos: "object-[40%_center]", label: "Upgrade your business", tag: "AI and technology for your business", words: [["Upgrade", "c1"], ["your"], ["business.", "c2"]], sub: "Improve your business with AI and technology." },
+  { img: U("photo-1604074309324-72543c99d59c"), pos: "object-[62%_center]", label: "Run your shop from your phone", tag: "Billing, stock and payments", words: [["Run"], ["your"], ["shop", "c2"], ["from"], ["your"], ["phone.", "c3"]], sub: "Sales, stock and dues live on one screen." },
+  { img: U("photo-1626863905121-3b0c0ed7b94c"), pos: "object-[70%_center]", label: "Never miss a customer", tag: "CRM and lead management", words: [["Never"], ["miss"], ["a"], ["customer.", "c1"]], sub: "Every call, WhatsApp and enquiry in one list." },
+  { img: U("photo-1790597035898-95815872211e"), pos: "object-[65%_center]", label: "Let AI do the daily work", tag: "Automation and AI", words: [["Let", "c1"], ["AI", "c3"], ["do"], ["the"], ["daily"], ["work.", "c2"]], sub: "Reminders, invoices and follow-ups run on their own." },
 ];
 
 const wordColor = { c1: "text-[#ffc94d]", c2: "text-[#ff8a65]", c3: "text-[#ff8fb1]" };
@@ -44,13 +44,13 @@ export function Hero() {
         {slides.map((sl, k) => (
           <Image
             key={sl.img}
-            src={sl.img.startsWith("/") ? asset(sl.img) : sl.img}
+            src={sl.img}
             alt=""
             fill
             sizes="100vw"
             quality={70}
             priority={k === 0}
-            className={`object-cover ${sl.pos ?? ""} ${sl.flip ? "-scale-x-100" : ""} transition-[opacity,scale] duration-[1400ms] ease-out ${k === i ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover ${sl.pos ?? ""} transition-[opacity,scale] ease-out [transition-duration:1400ms,7000ms] ${k === i ? "scale-100 opacity-100" : "scale-[1.12] opacity-0"}`}
           />
         ))}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_22_17/0.78)_0%,rgb(10_22_17/0.6)_55%,rgb(10_22_17/0.35)_100%)] lg:bg-[linear-gradient(90deg,rgb(10_22_17/0.86)_0%,rgb(10_22_17/0.62)_42%,rgb(10_22_17/0.12)_75%)]" />
@@ -65,8 +65,18 @@ export function Hero() {
             aria-label={`Show ${sl.label}`}
             aria-pressed={k === i}
             onClick={() => { setI(k); run(); }}
-            className={`h-3 cursor-pointer rounded-full transition-all duration-300 ${k === i ? "w-[34px] bg-coral" : "w-3 bg-white/45"}`}
-          />
+            className={`relative h-3 cursor-pointer overflow-hidden rounded-full transition-all duration-300 ${k === i ? "w-[42px] bg-white/30" : "w-3 bg-white/45 hover:bg-white/70"}`}
+          >
+            {k === i && (
+              <motion.span
+                key={i}
+                className="absolute inset-y-0 left-0 rounded-full bg-coral"
+                initial={{ width: still ? "100%" : "0%" }}
+                animate={{ width: "100%" }}
+                transition={{ duration: still ? 0 : 5, ease: "linear" }}
+              />
+            )}
+          </button>
         ))}
         <span className="ml-1.5 rounded-full bg-black/35 px-2.5 py-[3px] text-[13px] font-semibold">{s.label}</span>
       </div>
@@ -84,7 +94,7 @@ export function Hero() {
             >
               <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white py-1.5 pr-3.5 pl-2 text-sm font-semibold text-tea shadow-[0_6px_18px_-8px_rgb(0_0_0/0.25)]">
                 <i className="grid size-[22px] place-items-center rounded-full bg-red after:size-2 after:rounded-full after:bg-white after:content-['']" />
-                {s.tag} · Guwahati, Assam
+                {s.tag}
               </span>
               <h1 className="min-h-[2.85em] text-[clamp(46px,7.6vw,96px)] leading-[0.95] font-extrabold tracking-[-0.02em] sm:min-h-[1.9em]">
                 {s.words.map(([w, c], j) => (
@@ -109,18 +119,58 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      <FloatingCards still={!!still} />
+
+      {/* soft curve into the next section */}
+      <svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px z-[2] h-[clamp(24px,4vw,60px)] w-full fill-white">
+        <path d="M0 60V30C240 0 480 0 720 22s480 38 720 8v30z" />
+      </svg>
     </header>
   );
 }
 
+const cards = [
+  { icon: "💬", title: "New enquiry on WhatsApp", sub: "Saved to your CRM", c: "bg-whatsapp", pos: "right-[6%] top-[16%]", d: 0 },
+  { icon: "✓", title: "Invoice paid", sub: "GST bill sent automatically", c: "bg-gold", pos: "right-[22%] top-[42%]", d: 1.2 },
+  { icon: "👥", title: "Staff checked in", sub: "Attendance updated live", c: "bg-river", pos: "right-[4%] top-[62%]", d: 2.4 },
+];
+
+/** Little "live" notifications that float over the photo on large screens. */
+function FloatingCards({ still }: { still: boolean }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] hidden xl:block">
+      {cards.map((c, k) => (
+        <motion.div
+          key={c.title}
+          className={`absolute ${c.pos} flex items-center gap-3 rounded-2xl border border-white/25 bg-white/15 py-3 pr-5 pl-3 text-white shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md`}
+          initial={still ? false : { opacity: 0, y: 30, scale: 0.9 }}
+          animate={still ? undefined : { opacity: 1, y: [0, -10, 0], scale: 1 }}
+          transition={{ opacity: { delay: 0.6 + k * 0.35, duration: 0.6 }, scale: { delay: 0.6 + k * 0.35, duration: 0.6 }, y: { delay: c.d, duration: 5, repeat: Infinity, ease: "easeInOut" } }}
+        >
+          <span className={`grid size-10 place-items-center rounded-xl text-lg font-bold text-ink ${c.c}`}>{c.icon}</span>
+          <span className="grid">
+            <b className="text-[15px] leading-tight">{c.title}</b>
+            <small className="text-[13px] text-white/75">{c.sub}</small>
+          </span>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+const tools = ["Tally", "Google Sheets", "WhatsApp", "AppSheet", "Gmail", "AI assistants", "UPI payments", "GST billing"];
+
 export function WorksWith() {
   return (
-    <div className="border-b border-line px-[max(5vw,16px)] py-[18px]">
-      <div className="wrap flex flex-wrap items-center justify-center gap-x-[26px] gap-y-2.5">
-        <span className="text-sm font-medium text-[#6a7a72]">Works with</span>
-        {["Tally", "Google Sheets", "WhatsApp", "AppSheet", "Gmail", "AI assistants"].map((b) => (
-          <b key={b} className="text-[17px] font-bold text-[#2b3a33] opacity-75">{b}</b>
-        ))}
+    <div className="flex items-center gap-6 border-b border-line py-5 pl-[max(5vw,16px)]">
+      <span className="flex-none text-sm font-semibold text-[#6a7a72]">Works with</span>
+      <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <div className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
+          {[...tools, ...tools].map((b, k) => (
+            <b key={k} aria-hidden={k >= tools.length || undefined} className="rounded-full border border-line bg-mist px-4 py-2 text-[15px] font-bold whitespace-nowrap text-[#2b3a33]">{b}</b>
+          ))}
+        </div>
       </div>
     </div>
   );

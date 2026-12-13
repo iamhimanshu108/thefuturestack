@@ -37,3 +37,6 @@ export const steps = [
 ];
 
 export const businessTypes = ["Shop or retail", "Distributor or wholesale", "Manufacturing", "School or coaching", "Clinic or pharmacy", "CA or tax practice", "Restaurant or hotel", "Office or services", "Other"];
+
+/** Anchor id of a solution card on the home page, e.g. "sol-hr-and-payroll". */
+export const solId = (title: string) => `sol-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;

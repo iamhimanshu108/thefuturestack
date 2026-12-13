@@ -33,6 +33,7 @@ export function Testimonials() {
       <div className="wrap">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
+            <span className="eyebrow">Testimonials</span>
             <h2 className="h2">What clients say</h2>
             {testimonialsAreSamples && <span className="mt-1.5 inline-block rounded-full border border-line bg-white px-3 py-1.5 text-[13px] text-soft">Sample quotes</span>}
           </div>
