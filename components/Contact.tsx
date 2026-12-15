@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "motion/react";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type ComponentProps, type FormEvent, useEffect, useState } from "react";
 import { businessTypes, solutions } from "@/data/solutions";
 import { site, wa } from "@/lib/site";
 import { Reveal } from "./Reveal";
@@ -16,8 +16,9 @@ const typeOptions: Option[] = businessTypes.map((b) => ({ value: b }));
 export function Contact() {
   const [need, setNeed] = useState("");
   const [type, setType] = useState("");
-  const [done, setDone] = useState<{ text: string; link?: string } | null>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string; link?: string } | null>(null);
+  const [sending, setSending] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   // "Ask about this" on a solution, or /?need=CRM#contact, pre-selects a solution
   useEffect(() => {
@@ -28,17 +29,55 @@ export function Contact() {
     return () => removeEventListener("tfs:need", on);
   }, []);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const name = String(f.get("name") ?? "").trim();
-    if (!name) {
-      nameRef.current?.focus();
-      setDone({ text: "Please add your name so we know who to reply to." });
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    const data = { name: get("name"), email: get("email"), phone: get("phone"), message: get("message") };
+
+    const errs: Record<string, string> = {};
+    if (!data.name) errs.name = "Please add your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errs.email = "Please add a valid email.";
+    if (data.phone.replace(/\D/g, "").length < 10) errs.phone = "Please add a 10-digit phone number.";
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      form.querySelector<HTMLInputElement>(`[name="${Object.keys(errs)[0]}"]`)?.focus();
+      setStatus(null);
       return;
     }
-    const msg = `Hi, I'm ${name}. I'm interested in: ${need || "a free demo"}.${type ? ` Business type: ${type}.` : ""} ${String(f.get("message") ?? "").trim()}`.trim();
-    setDone({ text: `Thanks, ${name}! Tap below to send your enquiry to us on WhatsApp.`, link: wa(msg) });
+    // Honeypot: bots fill the hidden field, people never see it.
+    if (get("website")) {
+      setStatus({ kind: "ok", text: `Thanks, ${data.name}! We got your enquiry.` });
+      return;
+    }
+
+    if (!site.formEndpoint) {
+      const msg = `Hi, I'm ${data.name}. I'm interested in: ${need || "a free demo"}.${type ? ` Business type: ${type}.` : ""} Email: ${data.email}. ${data.message}`.trim();
+      setStatus({ kind: "ok", text: `Thanks, ${data.name}! Tap below to send your enquiry to us on WhatsApp.`, link: wa(msg) });
+      return;
+    }
+
+    setSending(true);
+    setStatus(null);
+    try {
+      const body = new URLSearchParams({ ...data, need, type, page: location.href });
+      const res = await fetch(site.formEndpoint, { method: "POST", body });
+      const out = (await res.json().catch(() => ({ ok: res.ok }))) as { ok?: boolean; error?: string };
+      if (!out.ok) throw new Error(out.error);
+      form.reset();
+      setNeed("");
+      setType("");
+      setStatus({ kind: "ok", text: `Thanks, ${data.name}! We got your enquiry and sent a confirmation to ${data.email}. We'll reply within a day.` });
+    } catch (err) {
+      setStatus({
+        kind: "error",
+        text: (err instanceof Error && err.message) || "Sorry, that didn't go through. Please try again, or chat with us on WhatsApp.",
+        link: wa(`Hi, I'm ${data.name}. I'm interested in: ${need || "a free demo"}.`),
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   const label = "grid gap-1.5 text-sm font-semibold text-[#4e6157]";
@@ -76,23 +115,27 @@ export function Contact() {
         </Reveal>
 
         <Reveal>
-          <form onSubmit={submit} noValidate className="grid gap-3.5 rounded-[28px] bg-white p-[clamp(20px,3vw,32px)] text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.5)]">
+          <form onSubmit={submit} noValidate className="relative grid gap-3.5 rounded-[28px] bg-white p-[clamp(20px,3vw,32px)] text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.5)]">
             <h3 className="text-[26px] leading-[1.2] font-bold">Book your free business check</h3>
             <div className="grid gap-3.5 sm:grid-cols-2">
-              <label className={label}>Your name<input ref={nameRef} name="name" autoComplete="name" className="field" /></label>
-              <label className={label}>Phone or WhatsApp<input name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" /></label>
+              <Field label="Your name" name="name" autoComplete="name" error={errors.name} />
+              <Field label="Phone number" name="phone" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} />
+            </div>
+            <Field label="Email" name="email" type="email" autoComplete="email" inputMode="email" error={errors.email} />
+            <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+              <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
             </div>
             <div className="grid gap-3.5 sm:grid-cols-2">
               <Combobox label="What do you need?" options={needOptions} value={need} onChange={setNeed} placeholder="Type to search, e.g. payroll" />
               <Combobox label="Business type" options={typeOptions} value={type} onChange={setType} placeholder="Type to search, e.g. shop" />
             </div>
             <label className={label}>Message (optional)<textarea name="message" rows={3} placeholder="Anything we should know?" className="field min-h-[90px] resize-y" /></label>
-            <button type="submit" className="btn-primary justify-self-start">Send on WhatsApp</button>
-            {done && (
-              <motion.div role="status" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 400, damping: 15 }} className="rounded-[14px] bg-[#d9f2e1] px-4 py-3.5 text-[15px] font-medium text-tea">
-                {done.text}
-                {done.link && (
-                  <><br /><a href={done.link} target="_blank" rel="noopener" className="mt-2.5 inline-flex min-h-11 items-center rounded-full bg-whatsapp px-[18px] font-bold text-[#0b3d1f]">Open WhatsApp and send</a></>
+            <button type="submit" disabled={sending} className="btn-primary justify-self-start disabled:opacity-60">{sending ? "Sending..." : "Send enquiry"}</button>
+            {status && (
+              <motion.div role={status.kind === "error" ? "alert" : "status"} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 400, damping: 15 }} className={`rounded-[14px] px-4 py-3.5 text-[15px] font-medium ${status.kind === "error" ? "bg-[#fde4dc] text-[#9a3412]" : "bg-[#d9f2e1] text-tea"}`}>
+                {status.text}
+                {status.link && (
+                  <><br /><a href={status.link} target="_blank" rel="noopener" className="mt-2.5 inline-flex min-h-11 items-center rounded-full bg-whatsapp px-[18px] font-bold text-[#0b3d1f]">{status.kind === "error" ? "Chat on WhatsApp instead" : "Open WhatsApp and send"}</a></>
                 )}
               </motion.div>
             )}
@@ -100,5 +143,15 @@ export function Contact() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function Field({ label, error, ...input }: { label: string; error?: string } & ComponentProps<"input">) {
+  return (
+    <label className="grid gap-1.5 text-sm font-semibold text-[#4e6157]">
+      {label}
+      <input {...input} required aria-invalid={!!error} className={`field ${error ? "border-coral!" : ""}`} />
+      {error && <span className="text-[13px] font-medium text-[#c2410c]">{error}</span>}
+    </label>
   );
 }

@@ -6,6 +6,12 @@ export const site = {
   /** Shown instead of the number, which is never printed on the site. */
   whatsappDisplay: "Chat with us on WhatsApp",
   email: "thefuturestacks@gmail.com",
+  /**
+   * Contact form: the Google Apps Script web app URL (ends in /exec).
+   * Every enquiry becomes a row in the Google Sheet and sends two emails.
+   * While this is empty, the form falls back to sending the enquiry on WhatsApp.
+   */
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
   /** Social pages. Leave a link empty ("") to hide that icon. */
   socials: {
     linkedin: "https://www.linkedin.com/company/thefuturestacks",
