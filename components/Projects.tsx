@@ -5,6 +5,7 @@ import { type CSSProperties, type PointerEvent, useState } from "react";
 import { projects } from "@/data/projects";
 import { projectArt } from "@/data/art";
 import { Reveal } from "./Reveal";
+import { Mark } from "./Mark";
 
 const cats = [
   { id: "all", label: "All" },
@@ -29,7 +30,7 @@ export function Projects() {
         <Reveal className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <span className="eyebrow">Projects</span>
-            <h2 className="h2">Our work</h2>
+            <h2 className="h2">Our <Mark color="var(--color-gold)">work</Mark></h2>
             <p className="lead">Live tools and client concepts. Tap a card for details.</p>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
@@ -39,10 +40,14 @@ export function Projects() {
           </div>
         </Reveal>
 
-        <div className="mt-9 grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-[22px]">
-          {projects.filter((p) => cat === "all" || p.kind === cat).map((p, i) => (
+        <div className="mt-9 grid gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
+          {projects.filter((p) => cat === "all" || p.kind === cat).map((p, i) => {
+            // The live project gets a wide, side-by-side card when everything is showing.
+            const feat = cat === "all" && i === 0;
+            return (
             <motion.div
               key={p.slug + cat}
+              className={feat ? "lg:col-span-2" : undefined}
               initial={still ? false : { y: 24, scale: 0.95, opacity: 0 }}
               animate={{ y: 0, scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 300, damping: 18, delay: i * 0.04 }}
@@ -51,17 +56,17 @@ export function Projects() {
                 href={`/projects/${p.slug}`}
                 onPointerMove={tilt}
                 onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-                className="group card flex h-full flex-col overflow-hidden rounded-[26px] shadow-none transition-[transform,box-shadow] duration-300 hover:shadow-[0_30px_50px_-28px_rgb(0_0_0/0.5)]"
+                className={`group card flex h-full flex-col overflow-hidden ${feat ? "lg:flex-row" : ""} rounded-[26px] shadow-none transition-[transform,box-shadow] duration-300 hover:shadow-[0_30px_50px_-28px_rgb(0_0_0/0.5)]`}
               >
-                <div style={{ "--c": p.color } as CSSProperties} className="relative grid aspect-[16/11] place-items-center overflow-hidden bg-(--c) before:absolute before:-top-[30%] before:-right-[20%] before:aspect-square before:w-[70%] before:rounded-full before:bg-white/[0.18] before:content-['']">
+                <div style={{ "--c": p.color } as CSSProperties} className={`relative grid aspect-[16/11] place-items-center ${feat ? "lg:aspect-auto lg:w-[56%] lg:flex-none" : ""} overflow-hidden bg-(--c) before:absolute before:-top-[30%] before:-right-[20%] before:aspect-square before:w-[70%] before:rounded-full before:bg-white/[0.18] before:content-['']`}>
                   <span className="absolute top-3.5 left-3.5 z-[1] flex items-center gap-1.5 rounded-full bg-white px-3 py-[5px] text-[13px] font-semibold text-ink">
                     <i className={`size-2 rounded-full ${p.kind === "real" ? "bg-leaf" : "bg-gold"}`} />
                     {p.kind === "real" ? "Live project" : "Sample concept"}
                   </span>
-                  <div className="relative w-[76%] transition-transform duration-500 ease-spring group-hover:scale-[1.07] group-hover:-rotate-2 [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: projectArt[p.slug] ?? "" }} />
+                  <div className="art relative w-[76%] transition-transform duration-500 ease-spring group-hover:scale-[1.07] group-hover:-rotate-2 [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: projectArt[p.slug] ?? "" }} />
                 </div>
-                <div className="grid gap-2 px-[22px] pt-5 pb-6">
-                  <h3 className="text-[21px] leading-[1.2] font-bold">{p.title}</h3>
+                <div className={`grid gap-2 px-[22px] pt-5 pb-6 ${feat ? "lg:content-center lg:px-9" : ""}`}>
+                  <h3 className={`leading-[1.2] font-bold ${feat ? "text-[21px] lg:text-[28px]" : "text-[21px]"}`}>{p.title}</h3>
                   <p className="text-[15px] text-soft">{p.description}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {p.tags.map((t) => <em key={t} className="rounded-full border border-line bg-white px-2.5 py-[3px] text-[13px] not-italic">{t}</em>)}
@@ -72,7 +77,8 @@ export function Projects() {
                 </div>
               </Link>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

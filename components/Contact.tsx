@@ -4,6 +4,7 @@ import { type ComponentProps, type FormEvent, useEffect, useState } from "react"
 import { businessTypes, solutions } from "@/data/solutions";
 import { site, wa } from "@/lib/site";
 import { Reveal } from "./Reveal";
+import { Mark } from "./Mark";
 import { Combobox, type Option } from "./Combobox";
 import { Socials } from "./Socials";
 
@@ -92,7 +93,7 @@ export function Contact() {
       <div className="wrap relative grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <Reveal>
           <span className="eyebrow bg-white/10 text-[#b5f0c8]">Contact</span>
-          <h2 className="h2">Ready to upgrade your business?</h2>
+          <h2 className="h2">Ready to <Mark color="var(--color-gold)">upgrade</Mark> your business?</h2>
           <p className="lead text-[#c9dbd2]">We reply within a day.</p>
           <div className="mt-7 grid gap-3.5">
             {[

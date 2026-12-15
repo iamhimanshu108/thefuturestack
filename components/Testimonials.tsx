@@ -3,6 +3,7 @@ import { useReducedMotion } from "motion/react";
 import { type CSSProperties, useEffect, useRef } from "react";
 import { testimonials, testimonialsAreSamples } from "@/data/testimonials";
 import { Reveal } from "./Reveal";
+import { Mark } from "./Mark";
 
 export function Testimonials() {
   const still = useReducedMotion();
@@ -34,7 +35,7 @@ export function Testimonials() {
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="eyebrow">Testimonials</span>
-            <h2 className="h2">What clients say</h2>
+            <h2 className="h2">What clients <Mark color="var(--color-pink)">say</Mark></h2>
             {testimonialsAreSamples && <span className="mt-1.5 inline-block rounded-full border border-line bg-white px-3 py-1.5 text-[13px] text-soft">Sample quotes</span>}
           </div>
           <div className="flex gap-2.5">
