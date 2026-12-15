@@ -57,7 +57,7 @@ export function Hero() {
       </div>
 
       {/* slide dots */}
-      <div className="absolute top-3 right-[max(5vw,16px)] z-[3] flex items-center gap-2 lg:top-auto lg:right-auto lg:bottom-[clamp(170px,20vw,250px)] lg:left-[max(5vw,16px)]" role="group" aria-label="Background scenes">
+      <div className="absolute top-3 right-[max(5vw,16px)] z-[3] flex items-center gap-2 lg:top-auto lg:right-auto lg:bottom-[clamp(150px,14vw,200px)] lg:left-[max(5vw,16px)]" role="group" aria-label="Background scenes">
         {slides.map((sl, k) => (
           <button
             key={sl.label}
@@ -81,7 +81,7 @@ export function Hero() {
         <span className="ml-1.5 rounded-full bg-black/35 px-2.5 py-[3px] text-[13px] font-semibold">{s.label}</span>
       </div>
 
-      <div className="relative z-[2] mx-auto grid min-h-[calc(100svh-66px)] max-w-[1340px] content-center px-[max(5vw,16px)] pt-[clamp(40px,6vw,80px)] pb-[clamp(170px,22vw,280px)]">
+      <div className="relative z-[2] mx-auto grid min-h-[calc(100svh-66px)] max-w-[1340px] content-center px-[max(5vw,16px)] pt-[clamp(40px,6vw,80px)] pb-[clamp(120px,22vw,280px)] sm:pb-[clamp(240px,24vw,300px)] lg:pb-[clamp(200px,20vw,280px)]">
         <div className="max-w-[760px]">
           <AnimatePresence mode="wait">
             <motion.div
@@ -121,6 +121,7 @@ export function Hero() {
       </div>
 
       <FloatingCards still={!!still} />
+      <Promises still={!!still} />
 
       {/* soft curve into the next section */}
       <svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px z-[2] h-[clamp(24px,4vw,60px)] w-full fill-white">
@@ -156,6 +157,38 @@ function FloatingCards({ still }: { still: boolean }) {
         </motion.div>
       ))}
     </div>
+  );
+}
+
+const promises = [
+  { icon: '<path d="M4 12l5 5L20 6"/>', title: "Free business check", sub: "No cost, no pressure", c: "bg-gold" },
+  { icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', title: "Live in about 2 weeks", sub: "Not months", c: "bg-coral" },
+  { icon: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>', title: "Runs on your phone", sub: "Owner view anywhere", c: "bg-river" },
+  { icon: '<path d="M4 6h16v10H8l-4 4z"/>', title: "Support on WhatsApp", sub: "Talk to a real person", c: "bg-whatsapp" },
+];
+
+/** Four plain promises along the bottom of the hero. */
+function Promises({ still }: { still: boolean }) {
+  return (
+    <ul className="absolute inset-x-0 bottom-[clamp(36px,5vw,76px)] z-[3] mx-auto hidden max-w-[1340px] grid-cols-2 gap-3 px-[max(5vw,16px)] sm:grid lg:grid-cols-4">
+      {promises.map((p, k) => (
+        <motion.li
+          key={p.title}
+          className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
+          initial={still ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 + k * 0.12, duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+        >
+          <span className={`grid size-10 flex-none place-items-center rounded-xl text-ink ${p.c}`}>
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: p.icon }} />
+          </span>
+          <span className="grid leading-tight">
+            <b className="text-[15px]">{p.title}</b>
+            <small className="text-[13px] text-white/70">{p.sub}</small>
+          </span>
+        </motion.li>
+      ))}
+    </ul>
   );
 }
 

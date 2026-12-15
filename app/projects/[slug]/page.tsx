@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: Props) {
               <LinkButton url={p.video} label="Demo video" icon="🎬" />
             </div>
           </div>
-          <div className="-order-1 grid max-w-80 place-items-center rounded-[22px] bg-white/[0.12] p-[18px] md:order-none md:max-w-none [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-[360px]" dangerouslySetInnerHTML={{ __html: projectArt[p.slug] ?? "" }} />
+          <div className="art -order-1 grid max-w-80 place-items-center rounded-[22px] bg-white/[0.12] p-[18px] md:order-none md:max-w-none [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-[360px]" dangerouslySetInnerHTML={{ __html: projectArt[p.slug] ?? "" }} />
         </div>
       </header>
 
