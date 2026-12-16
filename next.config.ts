@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Web3Forms key comes from the Vercel env var WEB3_FORM and is built into
+  // the page (the contact form posts from the browser, as Web3Forms requires).
+  env: { NEXT_PUBLIC_WEB3FORMS_KEY: process.env.WEB3_FORM ?? process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "" },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },

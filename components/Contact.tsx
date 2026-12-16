@@ -2,7 +2,7 @@
 import { motion } from "motion/react";
 import { type ComponentProps, type FormEvent, useEffect, useState } from "react";
 import { businessTypes, solutions } from "@/data/solutions";
-import { site, wa } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { Mark } from "./Mark";
 import { Combobox, type Option } from "./Combobox";
@@ -17,7 +17,7 @@ const typeOptions: Option[] = businessTypes.map((b) => ({ value: b }));
 export function Contact() {
   const [need, setNeed] = useState("");
   const [type, setType] = useState("");
-  const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string; link?: string } | null>(null);
+  const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -53,12 +53,6 @@ export function Contact() {
       return;
     }
 
-    if (!site.web3formsKey) {
-      const msg = `Hi, I'm ${data.name}. I'm interested in: ${need || "a free demo"}.${type ? ` Business type: ${type}.` : ""} Email: ${data.email}. ${data.message}`.trim();
-      setStatus({ kind: "ok", text: `Thanks, ${data.name}! Tap below to send your enquiry to us on WhatsApp.`, link: wa(msg) });
-      return;
-    }
-
     setSending(true);
     setStatus(null);
     try {
@@ -82,12 +76,8 @@ export function Contact() {
       setNeed("");
       setType("");
       setStatus({ kind: "ok", text: `Thanks, ${data.name}! We got your enquiry and will reply to ${data.email} within a day.` });
-    } catch (err) {
-      setStatus({
-        kind: "error",
-        text: (err instanceof Error && err.message) || "Sorry, that didn't go through. Please try again, or chat with us on WhatsApp.",
-        link: wa(`Hi, I'm ${data.name}. I'm interested in: ${need || "a free demo"}.`),
-      });
+    } catch {
+      setStatus({ kind: "error", text: `Sorry, that didn't go through. Please try again, or email us at ${site.email}.` });
     } finally {
       setSending(false);
     }
@@ -109,7 +99,6 @@ export function Contact() {
           <p className="lead text-[#c9dbd2]">We reply within a day.</p>
           <div className="mt-7 grid gap-3.5">
             {[
-              { href: wa(), icon: "wa", bg: "bg-whatsapp", small: "WhatsApp", text: site.whatsappDisplay },
               { href: `mailto:${site.email}`, icon: "@", bg: "bg-gold", small: "Email", text: site.email },
             ].map((c) => (
               <a key={c.small} href={c.href} className="group flex items-center gap-3.5 rounded-[18px] border border-white/10 bg-white/[0.08] px-4 py-3.5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/[0.16]">
@@ -147,9 +136,6 @@ export function Contact() {
             {status && (
               <motion.div role={status.kind === "error" ? "alert" : "status"} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 400, damping: 15 }} className={`rounded-[14px] px-4 py-3.5 text-[15px] font-medium ${status.kind === "error" ? "bg-[#fde4dc] text-[#9a3412]" : "bg-[#d9f2e1] text-tea"}`}>
                 {status.text}
-                {status.link && (
-                  <><br /><a href={status.link} target="_blank" rel="noopener" className="mt-2.5 inline-flex min-h-11 items-center rounded-full bg-whatsapp px-[18px] font-bold text-[#0b3d1f]">{status.kind === "error" ? "Chat on WhatsApp instead" : "Open WhatsApp and send"}</a></>
-                )}
               </motion.div>
             )}
           </form>
