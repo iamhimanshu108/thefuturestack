@@ -20,8 +20,8 @@ npm run build      # production build
 | Project illustrations | `data/art.ts` |
 | Solutions, 3 steps, business types | `data/solutions.ts` |
 | Testimonials (currently sample quotes) | `data/testimonials.ts` |
-| WhatsApp number, email, site URL, contact form URL (`formEndpoint`) | `lib/site.ts` |
-| Contact form backend (Google Sheet + emails) | `google-apps-script/Code.gs` |
+| WhatsApp number, email, site URL, contact form key (`web3formsKey`) | `lib/site.ts` |
+| Optional Google Sheet + email backend (not wired in) | `google-apps-script/Code.gs` |
 | Hero slides (photos + headlines) | `components/Hero.tsx` |
 | Colours and fonts | `app/globals.css` (`@theme`) |
 | Photos, logo, favicons | `public/img`, `public/logo` |

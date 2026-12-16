@@ -48,12 +48,12 @@ export function Contact() {
       return;
     }
     // Honeypot: bots fill the hidden field, people never see it.
-    if (get("website")) {
+    if (f.get("botcheck")) {
       setStatus({ kind: "ok", text: `Thanks, ${data.name}! We got your enquiry.` });
       return;
     }
 
-    if (!site.formEndpoint) {
+    if (!site.web3formsKey) {
       const msg = `Hi, I'm ${data.name}. I'm interested in: ${need || "a free demo"}.${type ? ` Business type: ${type}.` : ""} Email: ${data.email}. ${data.message}`.trim();
       setStatus({ kind: "ok", text: `Thanks, ${data.name}! Tap below to send your enquiry to us on WhatsApp.`, link: wa(msg) });
       return;
@@ -62,14 +62,26 @@ export function Contact() {
     setSending(true);
     setStatus(null);
     try {
-      const body = new URLSearchParams({ ...data, need, type, page: location.href });
-      const res = await fetch(site.formEndpoint, { method: "POST", body });
-      const out = (await res.json().catch(() => ({ ok: res.ok }))) as { ok?: boolean; error?: string };
-      if (!out.ok) throw new Error(out.error);
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: site.web3formsKey,
+          subject: `New enquiry: ${data.name}${need ? ` (${need})` : ""}`,
+          from_name: `${site.name} website`,
+          botcheck: false,
+          ...data,
+          need: need || "-",
+          business_type: type || "-",
+          page: location.href,
+        }),
+      });
+      const out = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!out.success) throw new Error();
       form.reset();
       setNeed("");
       setType("");
-      setStatus({ kind: "ok", text: `Thanks, ${data.name}! We got your enquiry and sent a confirmation to ${data.email}. We'll reply within a day.` });
+      setStatus({ kind: "ok", text: `Thanks, ${data.name}! We got your enquiry and will reply to ${data.email} within a day.` });
     } catch (err) {
       setStatus({
         kind: "error",
@@ -124,7 +136,7 @@ export function Contact() {
             </div>
             <Field label="Email" name="email" type="email" autoComplete="email" inputMode="email" error={errors.email} />
             <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
-              <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <label>Leave this empty<input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" /></label>
             </div>
             <div className="grid gap-3.5 sm:grid-cols-2">
               <Combobox label="What do you need?" options={needOptions} value={need} onChange={setNeed} placeholder="Type to search, e.g. payroll" />

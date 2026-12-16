@@ -7,11 +7,11 @@ export const site = {
   whatsappDisplay: "Chat with us on WhatsApp",
   email: "thefuturestacks@gmail.com",
   /**
-   * Contact form: the Google Apps Script web app URL (ends in /exec).
-   * Every enquiry becomes a row in the Google Sheet and sends two emails.
-   * While this is empty, the form falls back to sending the enquiry on WhatsApp.
+   * Contact form: Web3Forms access key (web3forms.com). Enquiries are emailed
+   * to the address the key was created with. This key is public by design.
+   * Leave it empty to fall back to sending the enquiry on WhatsApp.
    */
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
+  web3formsKey: "b8aa32e5-9a89-4e82-9cb0-3a81429ca161",
   /** Social pages. Leave a link empty ("") to hide that icon. */
   socials: {
     linkedin: "https://www.linkedin.com/company/thefuturestacks",
