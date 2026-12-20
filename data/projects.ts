@@ -8,6 +8,7 @@
    pricing : plans; price "" shows "Price on request"
    needs   : what the client has to give us
    changes : before / after cards shown on the project page
+   logo    : optional app logo in /public/projects (e.g. "/projects/lms.svg")
    ================================================================ */
 
 export type Project = {
@@ -22,6 +23,8 @@ export type Project = {
   live: string;
   video: string;
   github?: string;
+  /** App logo shown on the card and project page, from /public/projects */
+  logo?: string;
   features: string[];
   pricing: { name: string; price: string; details: string }[];
   needs: string[];
@@ -31,6 +34,78 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "lms",
+    kind: "real",
+    color: "#1f7a45",
+    title: "Lead Management System",
+    description: "A simple CRM for Indian businesses: every lead, every follow-up and every dealer in one place, with team logins.",
+    tags: ["CRM", "Follow-ups", "Team logins"],
+    status: "Live",
+    demo: "",
+    live: "https://lms.thefuturestack.in/login",
+    video: "",
+    logo: "/projects/lms.svg",
+    features: [
+      "Pipeline board from first call to won deal",
+      "Follow-up reminders so no customer is missed",
+      "Parties and dealers with their full history",
+      "Admin and team user logins with permissions",
+      "Sign in with user ID or Google",
+      "Works on phone and computer, nothing to install",
+    ],
+    pricing: [
+      { name: "Starter", price: "", details: "Small sales team, ready to use" },
+      { name: "Team", price: "", details: "More users, permissions and reports" },
+      { name: "Custom", price: "", details: "Your own stages, fields and integrations" },
+    ],
+    needs: [
+      "Your current lead or party list (Excel is fine)",
+      "Names of the team members who need a login",
+      "Your sales stages, if different from New, Follow-up, Won",
+    ],
+    time: "Ready now; custom setup in about 1 week",
+    changes: [
+      { before: "Leads in WhatsApp chats, diaries and Excel files", after: "Every lead on one board, from first call to won deal" },
+      { before: "Follow-ups forgotten when the team gets busy", after: "Reminders show who to call today" },
+      { before: "Everyone sees everything, or nobody knows who has what", after: "Team logins with the right permissions for each person" },
+    ],
+  },
+  {
+    slug: "nyota",
+    kind: "real",
+    color: "#7A1631",
+    title: "Nyota: Indian invitation cards",
+    description: "Make wedding, reception, birthday and shraddhanjali invitations in English and Hindi. Free, no login, share by link.",
+    tags: ["40 designs", "English and Hindi", "Free"],
+    status: "Live",
+    demo: "",
+    live: "https://nyota.thefuturestack.in/",
+    video: "",
+    logo: "/projects/nyota.svg",
+    features: [
+      "40 Indian designs to pick from",
+      "Marriage, reception, birthday and shraddhanjali cards",
+      "For Hindu, Muslim, Buddhist and Jain families",
+      "English and Hindi (हिंदी)",
+      "Add names, functions, venue and photos",
+      "Share the link on WhatsApp, or download as image or PDF",
+    ],
+    pricing: [
+      { name: "For everyone", price: "Free", details: "Make and share invitations, no login needed" },
+      { name: "Custom version", price: "", details: "Your own designs or branding for a shop, printer or event business" },
+    ],
+    needs: [
+      "Nothing to start: just open the site",
+      "For a custom version: your designs, logo and occasions",
+    ],
+    time: "Ready now",
+    changes: [
+      { before: "Waiting days for a designer or printer to make a card", after: "A ready invitation in a few minutes" },
+      { before: "Sending blurry photos of printed cards on WhatsApp", after: "A clean link or PDF that looks good on every phone" },
+      { before: "Paying for apps or signing up to make one card", after: "Free, with no login" },
+    ],
+  },
   {
     slug: "automationrouter",
     kind: "real",

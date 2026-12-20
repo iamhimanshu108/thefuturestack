@@ -47,6 +47,7 @@ export default async function ProjectPage({ params }: Props) {
       <header className="bg-[linear-gradient(135deg,color-mix(in_srgb,var(--c)_92%,#000),color-mix(in_srgb,var(--c)_60%,#0f2a20))] px-[max(5vw,16px)] py-[clamp(32px,6vw,64px)] text-white">
         <div className="mx-auto grid max-w-[1100px] items-center gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
+            {p.logo && <img src={p.logo} alt={`${p.title} logo`} width={64} height={64} className="mb-4 size-16 rounded-2xl shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)]" />}
             <small className="font-semibold opacity-85">{p.kind === "real" ? "Live project" : "Client concept"} · The Future Stack</small>
             <h1 className="mt-2.5 mb-3 text-[clamp(30px,5vw,50px)] leading-[1.05] font-extrabold tracking-[-0.02em]">{p.title}</h1>
             <p className="mb-[22px] max-w-[52ch] text-[17px] opacity-[.92]">{p.description}</p>

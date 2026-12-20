@@ -66,7 +66,10 @@ export function Projects() {
                   <div className="art relative w-[76%] transition-transform duration-500 ease-spring group-hover:scale-[1.07] group-hover:-rotate-2 [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: projectArt[p.slug] ?? "" }} />
                 </div>
                 <div className={`grid gap-2 px-[22px] pt-5 pb-6 ${feat ? "lg:content-center lg:px-9" : ""}`}>
-                  <h3 className={`leading-[1.2] font-bold ${feat ? "text-[21px] lg:text-[28px]" : "text-[21px]"}`}>{p.title}</h3>
+                  <h3 className={`flex items-center gap-3 leading-[1.2] font-bold ${feat ? "text-[21px] lg:text-[28px]" : "text-[21px]"}`}>
+                    {p.logo && <img src={p.logo} alt="" width={40} height={40} className={`flex-none rounded-[10px] ${feat ? "lg:size-12" : "size-10"}`} />}
+                    {p.title}
+                  </h3>
                   <p className="text-[15px] text-soft">{p.description}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {p.tags.map((t) => <em key={t} className="rounded-full border border-line bg-white px-2.5 py-[3px] text-[13px] not-italic">{t}</em>)}
