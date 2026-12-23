@@ -348,36 +348,6 @@ export const projects: Project[] = [
       { before: "No website, or one only in English", after: "A fast site in English and Assamese" },
     ],
   },
-  {
-    slug: "attendance",
-    kind: "sample",
-    color: "#ff6a3d",
-    title: "Staff attendance app",
-    description: "Staff check in from their phone with location and selfie; the owner gets the monthly report in one tap.",
-    tags: ["GPS check-in", "Shifts", "Reports"],
-    status: "Demo",
-    demo: "",
-    live: "",
-    video: "",
-    features: [
-      "Check-in from the phone with GPS and selfie",
-      "Shift timings, late marks and half days",
-      "Leave and holiday calendar",
-      "Live view of who is in today",
-      "Monthly attendance report in one tap",
-    ],
-    pricing: [
-      { name: "Small team", price: "", details: "Up to 15 staff" },
-      { name: "Business", price: "", details: "More staff and branches" },
-    ],
-    needs: ["Staff list with phone numbers", "Shift timings and late-mark rules", "Office or site locations"],
-    time: "About 1 week",
-    changes: [
-      { before: "Paper register, late marks and arguments every month", after: "Phone check-in with location, report in one tap" },
-      { before: "No way to know who reached the site on time", after: "Live view of who is in, with time and location" },
-      { before: "Counting days by hand for the monthly report", after: "Monthly report ready in one tap" },
-    ],
-  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

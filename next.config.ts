@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       { source: "/projects", destination: "/#projects", permanent: false },
       { source: "/testimonials", destination: "/#testimonials", permanent: false },
       { source: "/contact", destination: "/#contact", permanent: false },
+      { source: "/projects/attendance", destination: "/projects/hrpayroll", permanent: true },
       { source: "/projects/automation-router", destination: "/projects/automationrouter", permanent: true },
       { source: "/projects/tax-practice-manager", destination: "/projects/taxmanager", permanent: true },
       { source: "/projects/sales-crm", destination: "/projects/salescrm", permanent: true },
