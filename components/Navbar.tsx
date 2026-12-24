@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { groups, solId, solutions } from "@/data/solutions";
 import { projects } from "@/data/projects";
+import { site } from "@/lib/site";
 import { LogoMark } from "./Logo";
 
 type Item = { href: string; label: string; sub?: string; color: string };
@@ -29,7 +30,7 @@ const links: { id: string; label: string; href?: string; menu?: Menu; cols?: str
   { id: "solutions", label: "Solutions", menu: solutionMenu, cols: "lg:grid-cols-3 lg:w-[860px]" },
   { id: "projects", label: "Projects", menu: projectMenu, cols: "lg:w-[640px]" },
   { id: "testimonials", label: "Testimonials" },
-  { id: "blog", label: "Blog", href: "/blog" },
+  { id: "blog", label: "Blog", href: site.blog },
   { id: "contact", label: "Contact" },
 ];
 
@@ -48,7 +49,7 @@ export function Navbar() {
   const path = usePathname();
   const onHome = path === "/";
   const [active, setActive] = useState("home");
-  const current = onHome ? active : path.startsWith("/projects") ? "projects" : path.startsWith("/blog") ? "blog" : "";
+  const current = onHome ? active : path.startsWith("/projects") ? "projects" : "";
 
   // Highlight the section in view while scrolling the single page.
   useEffect(() => {

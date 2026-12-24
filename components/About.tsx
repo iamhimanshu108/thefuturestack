@@ -1,10 +1,8 @@
-import Link from "next/link";
-import { posts } from "@/data/posts";
+import { site } from "@/lib/site";
 import { Mark } from "./Mark";
-import { PostCard } from "./PostCard";
 import { Reveal } from "./Reveal";
 
-/** Who we are in plain words, followed by the latest blog articles. */
+/** Who we are in plain words, with a link to the blog. */
 export function About() {
   return (
     <section id="about" className="band">
@@ -16,14 +14,11 @@ export function About() {
             The Future Stack is a technology company that helps businesses save time with AI and simple software. We set up attendance, HR and
             payroll, CRM, ERP, Tally integration, billing and websites, then train your team and stay on call.
           </p>
+          <p className="lead">
+            We also write about AI, startups and technology on{" "}
+            <a href={site.blog} className="font-bold text-tea underline underline-offset-4">The Future Stack Blog</a>.
+          </p>
         </Reveal>
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display text-2xl font-extrabold">From our blog</h3>
-          <Link href="/blog" className="inline-flex min-h-11 items-center font-bold text-tea">See all articles →</Link>
-        </div>
-        <div className="mt-5 grid gap-[22px] md:grid-cols-2 lg:grid-cols-3">
-          {posts.slice(0, 3).map((p) => <PostCard key={p.slug} post={p} as="h3" />)}
-        </div>
       </div>
     </section>
   );
