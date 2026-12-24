@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { site } from "./lib/site";
 
 const nextConfig: NextConfig = {
   // Web3Forms key comes from the Vercel env var WEB3_FORM and is built into
@@ -16,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/projects", destination: "/#projects", permanent: false },
       { source: "/testimonials", destination: "/#testimonials", permanent: false },
       { source: "/contact", destination: "/#contact", permanent: false },
+      // The blog lives on its own site.
+      { source: "/blog", destination: site.blog, permanent: true },
+      { source: "/blog/:path*", destination: site.blog, permanent: false },
       { source: "/projects/attendance", destination: "/projects/hrpayroll", permanent: true },
       { source: "/projects/automation-router", destination: "/projects/automationrouter", permanent: true },
       { source: "/projects/tax-practice-manager", destination: "/projects/taxmanager", permanent: true },

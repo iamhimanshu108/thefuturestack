@@ -19,7 +19,7 @@ npm run build      # production build
 | Projects (cards + each project page: status, demo/live/video links, before/after changes, features, pricing, requirements) | `data/projects.ts` |
 | Project illustrations | `data/art.ts` |
 | Solutions, 3 steps, business types | `data/solutions.ts` |
-| Blog articles (each gets a page at `/blog/<slug>`) | `data/posts.ts` |
+| Blog address (a separate site; `/blog` redirects to it) | `lib/site.ts` (`blog`) |
 | Search title and description, structured data | `lib/site.ts`, `lib/seo.ts` |
 | Testimonials (currently sample quotes) | `data/testimonials.ts` |
 | WhatsApp number, email, site URL, contact form key (`web3formsKey`) | `lib/site.ts` |

@@ -11,6 +11,8 @@ export const site = {
   /** Shown instead of the number, which is never printed on the site. */
   whatsappDisplay: "Chat with us on WhatsApp",
   email: "thefuturestacks@gmail.com",
+  /** The blog is its own site; /blog here redirects to it. */
+  blog: "https://blog.thefuturestack.in/",
   /** Contact form: Web3Forms access key, set in Vercel as the env var WEB3_FORM. */
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "",
   /** Social pages. Leave a link empty ("") to hide that icon. */
@@ -27,20 +29,18 @@ export const wa = (text?: string) =>
   `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 /** Title, description, canonical address and share card for one page. */
-export const pageMeta = ({ title, description, path, article }: {
+export const pageMeta = ({ title, description, path }: {
   title: string | { absolute: string };
   description: string;
   path: string;
-  article?: { published: string; modified: string };
 }): Metadata => {
   const images = [{ url: "/og.png", width: 1200, height: 630, alt: site.name }];
   const shareTitle = typeof title === "string" ? title : title.absolute;
-  const card = { title: shareTitle, description, url: path, siteName: site.name, locale: "en_IN", images };
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: article ? { ...card, type: "article", publishedTime: article.published, modifiedTime: article.modified } : { ...card, type: "website" },
+    openGraph: { type: "website", title: shareTitle, description, url: path, siteName: site.name, locale: "en_IN", images },
     twitter: { card: "summary_large_image", title: shareTitle, description, images },
   };
 };
