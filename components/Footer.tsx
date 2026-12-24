@@ -21,6 +21,7 @@ export function Footer() {
         <div className={col}>
           <b className="text-[15px] text-white">Company</b>
           <Link href="/#projects" className={a}>Our work</Link>
+          <Link href="/blog" className={a}>Blog</Link>
           <Link href="/#testimonials" className={a}>Testimonials</Link>
           <Link href="/#contact" className={a}>Contact</Link>
         </div>

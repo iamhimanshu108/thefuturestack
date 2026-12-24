@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { getProject, projects } from "@/data/projects";
 import { projectArt } from "@/data/art";
-import { wa } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/seo";
+import { pageMeta, wa } from "@/lib/site";
 import { ChangeCards } from "@/components/ChangeCards";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -14,7 +16,7 @@ export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
-  return p ? { title: p.title, description: p.description } : {};
+  return p ? pageMeta({ title: p.title, description: p.description, path: `/projects/${p.slug}` }) : {};
 }
 
 const statusDot = { Live: "bg-leaf", Testing: "bg-river", Demo: "bg-gold" };
@@ -37,6 +39,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main style={{ "--c": p.color } as CSSProperties} className="bg-mist">
+      <JsonLd graph={[breadcrumbs([{ name: "Home", path: "/" }, { name: p.title, path: `/projects/${p.slug}` }])]} />
       <div className="flex items-center justify-between gap-3 bg-deep px-[max(5vw,16px)] pb-3 text-white">
         <Link href="/#projects" className="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/[0.08] px-4 text-[15px] font-semibold">← Back to projects</Link>
         <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-ink">

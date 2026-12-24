@@ -24,11 +24,12 @@ const projectMenu: Menu = [
   },
 ];
 
-const links: { id: string; label: string; menu?: Menu; cols?: string }[] = [
+const links: { id: string; label: string; href?: string; menu?: Menu; cols?: string }[] = [
   { id: "home", label: "Home" },
   { id: "solutions", label: "Solutions", menu: solutionMenu, cols: "lg:grid-cols-3 lg:w-[860px]" },
   { id: "projects", label: "Projects", menu: projectMenu, cols: "lg:w-[640px]" },
   { id: "testimonials", label: "Testimonials" },
+  { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -46,7 +47,8 @@ export function Navbar() {
   const leave = useRef<ReturnType<typeof setTimeout> | null>(null);
   const path = usePathname();
   const onHome = path === "/";
-  const [active, setActive] = useState(onHome ? "home" : path.startsWith("/projects") ? "projects" : "");
+  const [active, setActive] = useState("home");
+  const current = onHome ? active : path.startsWith("/projects") ? "projects" : path.startsWith("/blog") ? "blog" : "";
 
   // Highlight the section in view while scrolling the single page.
   useEffect(() => {
@@ -98,14 +100,14 @@ export function Navbar() {
           id="navlist"
           className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100svh-60px)] flex-col gap-1.5 overflow-y-auto border-b-[3px] border-leaf bg-deep px-[max(5vw,16px)] pt-3 pb-[18px] shadow-[0_24px_40px_-20px_rgb(0_0_0/0.6)] lg:static lg:ml-auto lg:flex lg:max-h-none lg:flex-row lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
-          {links.map(({ id, label, menu: m, cols }) => {
-            const on = active === id;
+          {links.map(({ id, label, href, menu: m, cols }) => {
+            const on = current === id;
             const expanded = menu === id;
             return (
               <li key={id} className="relative" onMouseEnter={() => m && enter(id)} onMouseLeave={() => m && exit()}>
                 <div className="flex items-center">
                   <Link
-                    href={`/#${id}`}
+                    href={href ?? `/#${id}`}
                     onClick={done}
                     aria-current={on ? "true" : undefined}
                     className={`relative isolate block flex-1 rounded-[14px] px-4 py-3.5 text-[17px] font-bold transition-colors lg:rounded-full lg:px-3.5 lg:py-2.5 lg:text-[15px] lg:font-semibold ${

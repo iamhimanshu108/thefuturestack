@@ -19,12 +19,15 @@ npm run build      # production build
 | Projects (cards + each project page: status, demo/live/video links, before/after changes, features, pricing, requirements) | `data/projects.ts` |
 | Project illustrations | `data/art.ts` |
 | Solutions, 3 steps, business types | `data/solutions.ts` |
+| Blog articles (each gets a page at `/blog/<slug>`) | `data/posts.ts` |
+| Search title and description, structured data | `lib/site.ts`, `lib/seo.ts` |
 | Testimonials (currently sample quotes) | `data/testimonials.ts` |
 | WhatsApp number, email, site URL, contact form key (`web3formsKey`) | `lib/site.ts` |
 | Optional Google Sheet + email backend (not wired in) | `google-apps-script/Code.gs` |
 | Hero slides (photos + headlines) | `components/Hero.tsx` |
 | Colours and fonts | `app/globals.css` (`@theme`) |
-| Photos, logo, favicons | `public/img`, `public/logo` |
+| Photos, logo | `public/img`, `public/logo` |
+| Favicon and share image | `public/favicon.ico`, `public/icon-*.png`, `public/og.png` |
 
 Adding a project to `data/projects.ts` creates its page at `/projects/<slug>` automatically.
 
