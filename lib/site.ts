@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
+
 export const site = {
   name: "The Future Stack",
   tagline: "AI and automation for businesses in Assam.",
+  /** Shown under the title in Google results. */
+  description:
+    "The Future Stack helps businesses grow with AI and technology: CRM, HR and payroll, attendance, ERP, Tally integration, GST billing, automation and websites.",
   city: "Guwahati, Assam",
   whatsapp: "916209242248",
   /** Shown instead of the number, which is never printed on the site. */
@@ -21,5 +26,21 @@ export const site = {
 export const wa = (text?: string) =>
   `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
-/** Path to a file in /public. */
-export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+/** Title, description, canonical address and share card for one page. */
+export const pageMeta = ({ title, description, path, article }: {
+  title: string | { absolute: string };
+  description: string;
+  path: string;
+  article?: { published: string; modified: string };
+}): Metadata => {
+  const images = [{ url: "/og.png", width: 1200, height: 630, alt: site.name }];
+  const shareTitle = typeof title === "string" ? title : title.absolute;
+  const card = { title: shareTitle, description, url: path, siteName: site.name, locale: "en_IN", images };
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: article ? { ...card, type: "article", publishedTime: article.published, modifiedTime: article.modified } : { ...card, type: "website" },
+    twitter: { card: "summary_large_image", title: shareTitle, description, images },
+  };
+};
