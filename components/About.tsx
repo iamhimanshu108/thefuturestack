@@ -16,7 +16,7 @@ export function About() {
           </p>
           <p className="lead">
             We also write about AI, startups and technology on{" "}
-            <a href={site.blog} className="font-bold text-tea underline underline-offset-4">The Future Stack Blog</a>.
+            <a href={site.blog} target="_blank" rel="noopener" className="font-bold text-tea underline underline-offset-4">The Future Stack Blog</a>.
           </p>
         </Reveal>
       </div>
