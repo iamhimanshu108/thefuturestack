@@ -25,7 +25,7 @@ const projectMenu: Menu = [
   },
 ];
 
-const links: { id: string; label: string; href?: string; menu?: Menu; cols?: string }[] = [
+const links: { id: string; label: string; /** Another site, opened in a new tab. */ href?: string; menu?: Menu; cols?: string }[] = [
   { id: "home", label: "Home" },
   { id: "solutions", label: "Solutions", menu: solutionMenu, cols: "lg:grid-cols-3 lg:w-[860px]" },
   { id: "projects", label: "Projects", menu: projectMenu, cols: "lg:w-[640px]" },
@@ -109,6 +109,7 @@ export function Navbar() {
                 <div className="flex items-center">
                   <Link
                     href={href ?? `/#${id}`}
+                    {...(href && { target: "_blank", rel: "noopener" })}
                     onClick={done}
                     aria-current={on ? "true" : undefined}
                     className={`relative isolate block flex-1 rounded-[14px] px-4 py-3.5 text-[17px] font-bold transition-colors lg:rounded-full lg:px-3.5 lg:py-2.5 lg:text-[15px] lg:font-semibold ${
